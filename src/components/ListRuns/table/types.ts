@@ -5,6 +5,7 @@
 import { EnrichedIdentity } from '@/gen/flyteidl2/common/identity_pb'
 import { Run } from '@/gen/flyteidl2/workflow/run_definition_pb'
 import { ActionPhase } from '@/gen/flyteidl2/common/phase_pb'
+import { type RunLabel } from '@/hooks/filters/useLabelFilter'
 
 export type RunsTableRow = {
   runId: {
@@ -31,4 +32,6 @@ export type RunsTableRow = {
     type: string | undefined
   }
   environment: string | undefined
+  /** The run's labels, sorted by key. */
+  labels: RunLabel[]
 }
