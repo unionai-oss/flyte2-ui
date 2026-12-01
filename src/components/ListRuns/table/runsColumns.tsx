@@ -9,6 +9,7 @@ import { UserIdentityInfo } from '@/components/UserIdentityInfo'
 import { getUserIdentityString } from '@/lib/userIdentityUtils'
 import { createColumnHelper } from '@tanstack/react-table'
 import { useRouter } from 'next/navigation'
+import { LabelsCell } from './LabelsCell'
 import { type RunsTableRow } from './types'
 
 const helper = createColumnHelper<RunsTableRow>()
@@ -231,11 +232,19 @@ const trigger = helper.accessor('trigger', {
   size: 180,
 })
 
+const labels = helper.accessor('labels', {
+  header: () => 'Labels',
+  cell: (info) => <LabelsCell labels={info.getValue()} />,
+  minSize: 340,
+  size: 400,
+})
+
 export const listRunsColumns = {
   plainRunId,
   complexRunId,
   environment,
   trigger,
+  labels,
   name,
   runTime,
   startTime,

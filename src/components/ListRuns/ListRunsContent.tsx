@@ -8,6 +8,7 @@ import { PausedOnlyFilter } from '@/components/PausedOnlyFilter'
 import { ProjectIdentifierSchema } from '@/gen/flyteidl2/common/identifier_pb'
 import { Filter, Filter_Function } from '@/gen/flyteidl2/common/list_pb'
 import { ActionPhase } from '@/gen/flyteidl2/common/phase_pb'
+import { toLabelFilters, useLabelFilter } from '@/hooks/filters/useLabelFilter'
 import { useOwnerFilter } from '@/hooks/filters/useOwnerFilter'
 import { useOrg } from '@/hooks/useOrg'
 import { useQueryFilters } from '@/hooks/useQueryFilters'
@@ -20,6 +21,7 @@ import { subDays } from 'date-fns'
 import { useParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { StatusFilter } from '../StatusFilter'
+import { LabelFilterPills } from './filters/LabelFilterPills'
 import { ListRunsTableView } from './ListRunsTableView'
 import { PausedRunsBanner } from './PausedRunsBanner'
 import { RunsTableRow } from './table/types'
@@ -84,6 +86,11 @@ export const ListRunsContent = ({
   const { searchTerm, setSearchTerm } = useSearchTerm()
   const { selectedOwners, clearFilter: clearOwnerFilter } =
     useOwnerFilter('owner')
+  const {
+    selectedLabels,
+    toggleLabel,
+    clearFilter: clearLabelFilter,
+  } = useLabelFilter()
   const { dateRange, setDateRange, toParam } = useDateRangeParams()
 
   const pausedFilter = useListRunsPausedFilter()
@@ -154,6 +161,9 @@ export const ListRunsContent = ({
       )
     }
 
+    // Label filters, selected by clicking label chips in the table
+    list.push(...toLabelFilters(selectedLabels))
+
     // Date range filters (created_at >= from AND created_at <= to)
     if (dateRange?.from) {
       list.push(
@@ -181,6 +191,7 @@ export const ListRunsContent = ({
     searchTerm,
     statusFilters.status,
     selectedOwners,
+    selectedLabels,
     dateRange?.from,
     dateRange?.to,
     toParam,
@@ -192,12 +203,14 @@ export const ListRunsContent = ({
       (statusFilters.status && statusFilters.status.length > 0) ||
       !!searchTerm ||
       selectedOwners.length > 0 ||
+      selectedLabels.length > 0 ||
       pausedFilterApplied
     )
   }, [
     statusFilters.status,
     searchTerm,
     selectedOwners.length,
+    selectedLabels.length,
     pausedFilterApplied,
   ])
 
@@ -206,8 +219,15 @@ export const ListRunsContent = ({
     clearStatusFilter()
     setSearchTerm(null)
     clearOwnerFilter()
+    clearLabelFilter()
     pausedFilter.clear()
-  }, [clearStatusFilter, setSearchTerm, clearOwnerFilter, pausedFilter])
+  }, [
+    clearStatusFilter,
+    setSearchTerm,
+    clearOwnerFilter,
+    clearLabelFilter,
+    pausedFilter,
+  ])
 
   // Merge query param filters with additional filters
   const allFilters = useMemo(
@@ -241,12 +261,17 @@ export const ListRunsContent = ({
         <div className="flex items-center justify-between gap-2 px-10 pb-6">
           <div className="flex flex-col gap-1">
             {datePickerPopover}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <StatusFilter />
 
               <PausedOnlyFilter
                 isActive={pausedFilterApplied}
                 onToggle={pausedFilter.toggle}
+              />
+
+              <LabelFilterPills
+                labels={selectedLabels}
+                onRemove={toggleLabel}
               />
 
               {/* Clear all filters button */}

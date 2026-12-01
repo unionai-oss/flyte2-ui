@@ -68,5 +68,8 @@ export const formatForTable = (r: Run): RunsTableRow => {
       type: getTriggerTypeString(r.action?.metadata?.triggerType?.type),
     },
     environment: r.action?.metadata?.environmentName || undefined,
+    labels: Object.entries(r.labels ?? {})
+      .map(([key, value]) => ({ key, value }))
+      .sort((a, b) => a.key.localeCompare(b.key)),
   }
 }

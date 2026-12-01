@@ -44,6 +44,7 @@ export const TaskDetailsRunsTab: React.FC<{ version: string }> = ({
     owner,
     getActions,
     trigger,
+    labels,
   } = listRunsColumns
 
   const { setIsOpen } = useLaunchFormState()
@@ -60,6 +61,7 @@ export const TaskDetailsRunsTab: React.FC<{ version: string }> = ({
         listTableColumns={[
           plainRunId,
           trigger,
+          labels,
           runTime,
           startTime,
           endTime,
