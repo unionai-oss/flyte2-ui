@@ -94,6 +94,22 @@ function selectClusterResourceQueryKey(
         resource.value.domain,
         resource.value.name,
       ] as const
+    case 'clusterPoolId':
+    case 'domainId':
+    case 'clusterId':
+      return [
+        resource.case,
+        resource.value.organization,
+        resource.value.name,
+      ] as const
+    case 'queueId':
+      return [
+        'queueId',
+        resource.value.organization,
+        resource.value.project,
+        resource.value.domain,
+        resource.value.name,
+      ] as const
     default: {
       const _exhaustive: never = resource
       return ['unknown', _exhaustive] as const

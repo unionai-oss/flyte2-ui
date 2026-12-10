@@ -11,6 +11,8 @@ import type { EnrichedIdentity } from "../common/identity_pb.ts";
 import { file_flyteidl2_common_identity } from "../common/identity_pb.ts";
 import type { ActionPhase } from "../common/phase_pb.ts";
 import { file_flyteidl2_common_phase } from "../common/phase_pb.ts";
+import type { OffloadedInputData } from "../common/run_pb.ts";
+import { file_flyteidl2_common_run } from "../common/run_pb.ts";
 import type { TypedInterface } from "../core/interface_pb.ts";
 import { file_flyteidl2_core_interface } from "../core/interface_pb.ts";
 import type { TaskTemplate } from "../core/tasks_pb.ts";
@@ -29,7 +31,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file flyteidl2/task/task_definition.proto.
  */
 export const file_flyteidl2_task_task_definition: GenFile = /*@__PURE__*/
-  fileDesc("CiRmbHl0ZWlkbDIvdGFzay90YXNrX2RlZmluaXRpb24ucHJvdG8SDmZseXRlaWRsMi50YXNrInMKCFRhc2tOYW1lEhYKA29yZxgBIAEoCUIJukgGcgQQARg/EhoKB3Byb2plY3QYAiABKAlCCbpIBnIEEAEYPxIZCgZkb21haW4YAyABKAlCCbpIBnIEEAEYPxIYCgRuYW1lGAQgASgJQgq6SAdyBRABGP8BIpUBCg5UYXNrSWRlbnRpZmllchIWCgNvcmcYASABKAlCCbpIBnIEEAEYPxIaCgdwcm9qZWN0GAIgASgJQgm6SAZyBBABGD8SGQoGZG9tYWluGAMgASgJQgm6SAZyBBABGD8SGAoEbmFtZRgEIAEoCUIKukgHcgUQARj/ARIaCgd2ZXJzaW9uGAUgASgJQgm6SAZyBBABGD8izwIKE1Rhc2tUcmlnZ2Vyc1N1bW1hcnkSRQoHZGV0YWlscxgDIAEoCzIyLmZseXRlaWRsMi50YXNrLlRhc2tUcmlnZ2Vyc1N1bW1hcnkuVHJpZ2dlckRldGFpbHNIABJBCgVzdGF0cxgCIAEoCzIwLmZseXRlaWRsMi50YXNrLlRhc2tUcmlnZ2Vyc1N1bW1hcnkuVHJpZ2dlclN0YXRzSAAabgoOVHJpZ2dlckRldGFpbHMSDAoEbmFtZRgBIAEoCRIOCgZhY3RpdmUYAiABKAgSPgoPYXV0b21hdGlvbl9zcGVjGAMgASgLMiUuZmx5dGVpZGwyLnRhc2suVHJpZ2dlckF1dG9tYXRpb25TcGVjGi0KDFRyaWdnZXJTdGF0cxINCgV0b3RhbBgBIAEoDRIOCgZhY3RpdmUYAiABKA1CCQoHc3VtbWFyeUoECAEQAiK3AQoQTGF0ZXN0UnVuU3VtbWFyeRIvCgZydW5faWQYASABKAsyHy5mbHl0ZWlkbDIuY29tbW9uLlJ1bklkZW50aWZpZXISLAoIcnVuX3RpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEiwKBXBoYXNlGAMgASgOMh0uZmx5dGVpZGwyLmNvbW1vbi5BY3Rpb25QaGFzZRIWCg5yb290X3Rhc2tfbmFtZRgEIAEoCSKQAgoMVGFza01ldGFkYXRhEj8KC2RlcGxveWVkX2J5GAEgASgLMiIuZmx5dGVpZGwyLmNvbW1vbi5FbnJpY2hlZElkZW50aXR5Qga6SAPIAQESEgoKc2hvcnRfbmFtZRgCIAEoCRI3CgtkZXBsb3llZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIYChBlbnZpcm9ubWVudF9uYW1lGAQgASgJEj0KEHRyaWdnZXJzX3N1bW1hcnkYBSABKAsyIy5mbHl0ZWlkbDIudGFzay5UYXNrVHJpZ2dlcnNTdW1tYXJ5EhkKEXNob3J0X2Rlc2NyaXB0aW9uGAYgASgJIlcKC1Rhc2tTdW1tYXJ5EjkKCmxhdGVzdF9ydW4YASABKAsyIC5mbHl0ZWlkbDIudGFzay5MYXRlc3RSdW5TdW1tYXJ5SACIAQFCDQoLX2xhdGVzdF9ydW4iwAEKBFRhc2sSNwoHdGFza19pZBgBIAEoCzIeLmZseXRlaWRsMi50YXNrLlRhc2tJZGVudGlmaWVyQga6SAPIAQESNgoIbWV0YWRhdGEYAiABKAsyHC5mbHl0ZWlkbDIudGFzay5UYXNrTWV0YWRhdGFCBrpIA8gBARI2Cgx0YXNrX3N1bW1hcnkYAyABKAsyGy5mbHl0ZWlkbDIudGFzay5UYXNrU3VtbWFyeUgAiAEBQg8KDV90YXNrX3N1bW1hcnkiGgoKU291cmNlQ29kZRIMCgRsaW5rGAEgASgJIo8BChNEb2N1bWVudGF0aW9uRW50aXR5EiMKEXNob3J0X2Rlc2NyaXB0aW9uGAEgASgJQgi6SAVyAxj/ARIiChBsb25nX2Rlc2NyaXB0aW9uGAIgASgJQgi6SAVyAxiAEBIvCgtzb3VyY2VfY29kZRgDIAEoCzIaLmZseXRlaWRsMi50YXNrLlNvdXJjZUNvZGUiigIKCFRhc2tTcGVjEjsKDXRhc2tfdGVtcGxhdGUYASABKAsyHC5mbHl0ZWlkbDIuY29yZS5UYXNrVGVtcGxhdGVCBrpIA8gBARI2Cg5kZWZhdWx0X2lucHV0cxgCIAMoCzIeLmZseXRlaWRsMi50YXNrLk5hbWVkUGFyYW1ldGVyEhsKCnNob3J0X25hbWUYAyABKAlCB7pIBHICGD8SMAoLZW52aXJvbm1lbnQYBCABKAsyGy5mbHl0ZWlkbDIudGFzay5FbnZpcm9ubWVudBI6Cg1kb2N1bWVudGF0aW9uGAUgASgLMiMuZmx5dGVpZGwyLnRhc2suRG9jdW1lbnRhdGlvbkVudGl0eSI+CglUcmFjZVNwZWMSMQoJaW50ZXJmYWNlGAEgASgLMh4uZmx5dGVpZGwyLmNvcmUuVHlwZWRJbnRlcmZhY2UirgEKC1Rhc2tEZXRhaWxzEjcKB3Rhc2tfaWQYASABKAsyHi5mbHl0ZWlkbDIudGFzay5UYXNrSWRlbnRpZmllckIGukgDyAEBEjYKCG1ldGFkYXRhGAIgASgLMhwuZmx5dGVpZGwyLnRhc2suVGFza01ldGFkYXRhQga6SAPIAQESLgoEc3BlYxgDIAEoCzIYLmZseXRlaWRsMi50YXNrLlRhc2tTcGVjQga6SAPIAQEingEKC1Rhc2tUcmlnZ2VyEhgKBG5hbWUYASABKAlCCrpIB3IFEAEY/wESNQoEc3BlYxgCIAEoCzIfLmZseXRlaWRsMi50YXNrLlRhc2tUcmlnZ2VyU3BlY0IGukgDyAEBEj4KD2F1dG9tYXRpb25fc3BlYxgDIAEoCzIlLmZseXRlaWRsMi50YXNrLlRyaWdnZXJBdXRvbWF0aW9uU3BlYyKJAQoPVGFza1RyaWdnZXJTcGVjEg4KBmFjdGl2ZRgBIAEoCBImCgZpbnB1dHMYAiABKAsyFi5mbHl0ZWlkbDIudGFzay5JbnB1dHMSKQoIcnVuX3NwZWMYAyABKAsyFy5mbHl0ZWlkbDIudGFzay5SdW5TcGVjEhMKC2Rlc2NyaXB0aW9uGAQgASgJQrgBChJjb20uZmx5dGVpZGwyLnRhc2tCE1Rhc2tEZWZpbml0aW9uUHJvdG9IAlABWjJnaXRodWIuY29tL2ZseXRlb3JnL2ZseXRlL3YyL2dlbi9nby9mbHl0ZWlkbDIvdGFza6ICA0ZUWKoCDkZseXRlaWRsMi5UYXNrygIORmx5dGVpZGwyXFRhc2viAhpGbHl0ZWlkbDJcVGFza1xHUEJNZXRhZGF0YeoCD0ZseXRlaWRsMjo6VGFza2IGcHJvdG8z", [file_buf_validate_validate, file_flyteidl2_common_identifier, file_flyteidl2_common_identity, file_flyteidl2_common_phase, file_flyteidl2_core_interface, file_flyteidl2_core_tasks, file_flyteidl2_task_common, file_flyteidl2_task_environment, file_flyteidl2_task_run, file_google_protobuf_timestamp]);
+  fileDesc("CiRmbHl0ZWlkbDIvdGFzay90YXNrX2RlZmluaXRpb24ucHJvdG8SDmZseXRlaWRsMi50YXNrInMKCFRhc2tOYW1lEhYKA29yZxgBIAEoCUIJukgGcgQQARg/EhoKB3Byb2plY3QYAiABKAlCCbpIBnIEEAEYPxIZCgZkb21haW4YAyABKAlCCbpIBnIEEAEYPxIYCgRuYW1lGAQgASgJQgq6SAdyBRABGP8BIpUBCg5UYXNrSWRlbnRpZmllchIWCgNvcmcYASABKAlCCbpIBnIEEAEYPxIaCgdwcm9qZWN0GAIgASgJQgm6SAZyBBABGD8SGQoGZG9tYWluGAMgASgJQgm6SAZyBBABGD8SGAoEbmFtZRgEIAEoCUIKukgHcgUQARj/ARIaCgd2ZXJzaW9uGAUgASgJQgm6SAZyBBABGD8izwIKE1Rhc2tUcmlnZ2Vyc1N1bW1hcnkSRQoHZGV0YWlscxgDIAEoCzIyLmZseXRlaWRsMi50YXNrLlRhc2tUcmlnZ2Vyc1N1bW1hcnkuVHJpZ2dlckRldGFpbHNIABJBCgVzdGF0cxgCIAEoCzIwLmZseXRlaWRsMi50YXNrLlRhc2tUcmlnZ2Vyc1N1bW1hcnkuVHJpZ2dlclN0YXRzSAAabgoOVHJpZ2dlckRldGFpbHMSDAoEbmFtZRgBIAEoCRIOCgZhY3RpdmUYAiABKAgSPgoPYXV0b21hdGlvbl9zcGVjGAMgASgLMiUuZmx5dGVpZGwyLnRhc2suVHJpZ2dlckF1dG9tYXRpb25TcGVjGi0KDFRyaWdnZXJTdGF0cxINCgV0b3RhbBgBIAEoDRIOCgZhY3RpdmUYAiABKA1CCQoHc3VtbWFyeUoECAEQAiK3AQoQTGF0ZXN0UnVuU3VtbWFyeRIvCgZydW5faWQYASABKAsyHy5mbHl0ZWlkbDIuY29tbW9uLlJ1bklkZW50aWZpZXISLAoIcnVuX3RpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEiwKBXBoYXNlGAMgASgOMh0uZmx5dGVpZGwyLmNvbW1vbi5BY3Rpb25QaGFzZRIWCg5yb290X3Rhc2tfbmFtZRgEIAEoCSKQAgoMVGFza01ldGFkYXRhEj8KC2RlcGxveWVkX2J5GAEgASgLMiIuZmx5dGVpZGwyLmNvbW1vbi5FbnJpY2hlZElkZW50aXR5Qga6SAPIAQESEgoKc2hvcnRfbmFtZRgCIAEoCRI3CgtkZXBsb3llZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIYChBlbnZpcm9ubWVudF9uYW1lGAQgASgJEj0KEHRyaWdnZXJzX3N1bW1hcnkYBSABKAsyIy5mbHl0ZWlkbDIudGFzay5UYXNrVHJpZ2dlcnNTdW1tYXJ5EhkKEXNob3J0X2Rlc2NyaXB0aW9uGAYgASgJIlcKC1Rhc2tTdW1tYXJ5EjkKCmxhdGVzdF9ydW4YASABKAsyIC5mbHl0ZWlkbDIudGFzay5MYXRlc3RSdW5TdW1tYXJ5SACIAQFCDQoLX2xhdGVzdF9ydW4iwAEKBFRhc2sSNwoHdGFza19pZBgBIAEoCzIeLmZseXRlaWRsMi50YXNrLlRhc2tJZGVudGlmaWVyQga6SAPIAQESNgoIbWV0YWRhdGEYAiABKAsyHC5mbHl0ZWlkbDIudGFzay5UYXNrTWV0YWRhdGFCBrpIA8gBARI2Cgx0YXNrX3N1bW1hcnkYAyABKAsyGy5mbHl0ZWlkbDIudGFzay5UYXNrU3VtbWFyeUgAiAEBQg8KDV90YXNrX3N1bW1hcnkiGgoKU291cmNlQ29kZRIMCgRsaW5rGAEgASgJIo8BChNEb2N1bWVudGF0aW9uRW50aXR5EiMKEXNob3J0X2Rlc2NyaXB0aW9uGAEgASgJQgi6SAVyAxj/ARIiChBsb25nX2Rlc2NyaXB0aW9uGAIgASgJQgi6SAVyAxiAEBIvCgtzb3VyY2VfY29kZRgDIAEoCzIaLmZseXRlaWRsMi50YXNrLlNvdXJjZUNvZGUioAIKCFRhc2tTcGVjEjsKDXRhc2tfdGVtcGxhdGUYASABKAsyHC5mbHl0ZWlkbDIuY29yZS5UYXNrVGVtcGxhdGVCBrpIA8gBARI2Cg5kZWZhdWx0X2lucHV0cxgCIAMoCzIeLmZseXRlaWRsMi50YXNrLk5hbWVkUGFyYW1ldGVyEhsKCnNob3J0X25hbWUYAyABKAlCB7pIBHICGD8SMAoLZW52aXJvbm1lbnQYBCABKAsyGy5mbHl0ZWlkbDIudGFzay5FbnZpcm9ubWVudBI6Cg1kb2N1bWVudGF0aW9uGAUgASgLMiMuZmx5dGVpZGwyLnRhc2suRG9jdW1lbnRhdGlvbkVudGl0eRIUCgxjbHVzdGVyX3Bvb2wYBiABKAkiPgoJVHJhY2VTcGVjEjEKCWludGVyZmFjZRgBIAEoCzIeLmZseXRlaWRsMi5jb3JlLlR5cGVkSW50ZXJmYWNlIq4BCgtUYXNrRGV0YWlscxI3Cgd0YXNrX2lkGAEgASgLMh4uZmx5dGVpZGwyLnRhc2suVGFza0lkZW50aWZpZXJCBrpIA8gBARI2CghtZXRhZGF0YRgCIAEoCzIcLmZseXRlaWRsMi50YXNrLlRhc2tNZXRhZGF0YUIGukgDyAEBEi4KBHNwZWMYAyABKAsyGC5mbHl0ZWlkbDIudGFzay5UYXNrU3BlY0IGukgDyAEBIp4BCgtUYXNrVHJpZ2dlchIYCgRuYW1lGAEgASgJQgq6SAdyBRABGP8BEjUKBHNwZWMYAiABKAsyHy5mbHl0ZWlkbDIudGFzay5UYXNrVHJpZ2dlclNwZWNCBrpIA8gBARI+Cg9hdXRvbWF0aW9uX3NwZWMYAyABKAsyJS5mbHl0ZWlkbDIudGFzay5UcmlnZ2VyQXV0b21hdGlvblNwZWMigQIKD1Rhc2tUcmlnZ2VyU3BlYxIOCgZhY3RpdmUYASABKAgSKAoGaW5wdXRzGAIgASgLMhYuZmx5dGVpZGwyLnRhc2suSW5wdXRzSAASRAoUb2ZmbG9hZGVkX2lucHV0X2RhdGEYBSABKAsyJC5mbHl0ZWlkbDIuY29tbW9uLk9mZmxvYWRlZElucHV0RGF0YUgAEikKCHJ1bl9zcGVjGAMgASgLMhcuZmx5dGVpZGwyLnRhc2suUnVuU3BlYxITCgtkZXNjcmlwdGlvbhgEIAEoCRIdCgx0YXNrX3ZlcnNpb24YBiABKAlCB7pIBHICGD9CDwoNaW5wdXRfd3JhcHBlckK4AQoSY29tLmZseXRlaWRsMi50YXNrQhNUYXNrRGVmaW5pdGlvblByb3RvSAJQAVoyZ2l0aHViLmNvbS9mbHl0ZW9yZy9mbHl0ZS92Mi9nZW4vZ28vZmx5dGVpZGwyL3Rhc2uiAgNGVFiqAg5GbHl0ZWlkbDIuVGFza8oCDkZseXRlaWRsMlxUYXNr4gIaRmx5dGVpZGwyXFRhc2tcR1BCTWV0YWRhdGHqAg9GbHl0ZWlkbDI6OlRhc2tiBnByb3RvMw", [file_buf_validate_validate, file_flyteidl2_common_identifier, file_flyteidl2_common_identity, file_flyteidl2_common_phase, file_flyteidl2_common_run, file_flyteidl2_core_interface, file_flyteidl2_core_tasks, file_flyteidl2_task_common, file_flyteidl2_task_environment, file_flyteidl2_task_run, file_google_protobuf_timestamp]);
 
 /**
  * Name of a task. It may have multiple versions deployed.
@@ -448,6 +450,17 @@ export type TaskSpec = Message<"flyteidl2.task.TaskSpec"> & {
    * @generated from field: flyteidl2.task.DocumentationEntity documentation = 5;
    */
   documentation?: DocumentationEntity;
+
+  /**
+   * Cluster pool the task was deployed for: its code bundle and image were uploaded
+   * to that pool's object store and registry, which other pools' clusters may not
+   * be able to read, so runs of the task belong on a queue in this pool.
+   * Set by the server from DeployTaskRequest.queue; a client should not set it.
+   * Empty when the task was deployed for the project/domain default queue.
+   *
+   * @generated from field: string cluster_pool = 6;
+   */
+  clusterPool: string;
 };
 
 /**
@@ -547,6 +560,7 @@ export const TaskTriggerSchema: GenMessage<TaskTrigger> = /*@__PURE__*/
 /**
  * TaskTriggerSpec this is a copy of TriggerSpec without mandatory 'task_version' field.
  * This is supposed to be used only in DeployTask endpoint where 'task_version' is already provided in task_id.
+ * Set the optional 'task_version' to pin the trigger to a specific version of the task instead.
  *
  * @generated from message flyteidl2.task.TaskTriggerSpec
  */
@@ -559,11 +573,30 @@ export type TaskTriggerSpec = Message<"flyteidl2.task.TaskTriggerSpec"> & {
   active: boolean;
 
   /**
-   * Inputs for triggered task.
+   * Inputs for the triggered task. Inline literals are set by older SDKs; newer SDKs (>= 2.3.6)
+   * offload the inputs via UploadInputs at registration and set offloaded_input_data instead.
    *
-   * @generated from field: flyteidl2.task.Inputs inputs = 2;
+   * @generated from oneof flyteidl2.task.TaskTriggerSpec.input_wrapper
    */
-  inputs?: Inputs;
+  inputWrapper: {
+    /**
+     * Inline inputs for the triggered task.
+     *
+     * @generated from field: flyteidl2.task.Inputs inputs = 2;
+     */
+    value: Inputs;
+    case: "inputs";
+  } | {
+    /**
+     * Offloaded inputs for the triggered task (URI + hash from UploadInputs). When present,
+     * launches pass this directly as the run's OffloadedInputData and rely on run_start_time
+     * rather than merging a kickoff-time input literal.
+     *
+     * @generated from field: flyteidl2.common.OffloadedInputData offloaded_input_data = 5;
+     */
+    value: OffloadedInputData;
+    case: "offloadedInputData";
+  } | { case: undefined; value?: undefined };
 
   /**
    * The run spec for triggered task.
@@ -578,6 +611,17 @@ export type TaskTriggerSpec = Message<"flyteidl2.task.TaskTriggerSpec"> & {
    * @generated from field: string description = 4;
    */
   description: string;
+
+  /**
+   * Optional version of the task this trigger launches. When empty (the default) the trigger
+   * follows the task: every DeployTask points it at the version being deployed. When set, the
+   * trigger stays on this version across deploys of other versions, while the rest of its spec
+   * (inputs, run spec, active, automation) is still updated from the request. The version must
+   * already be deployed for this task, or be the version being deployed.
+   *
+   * @generated from field: string task_version = 6;
+   */
+  taskVersion: string;
 };
 
 /**

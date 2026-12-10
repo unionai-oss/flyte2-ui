@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file flyteidl2/core/execution.proto.
  */
 export const file_flyteidl2_core_execution: GenFile = /*@__PURE__*/
-  fileDesc("Ch5mbHl0ZWlkbDIvY29yZS9leGVjdXRpb24ucHJvdG8SDmZseXRlaWRsMi5jb3JlIqcBChFXb3JrZmxvd0V4ZWN1dGlvbiKRAQoFUGhhc2USDQoJVU5ERUZJTkVEEAASCgoGUVVFVUVEEAESCwoHUlVOTklORxACEg4KClNVQ0NFRURJTkcQAxINCglTVUNDRUVERUQQBBILCgdGQUlMSU5HEAUSCgoGRkFJTEVEEAYSCwoHQUJPUlRFRBAHEg0KCVRJTUVEX09VVBAIEgwKCEFCT1JUSU5HEAkitgEKDU5vZGVFeGVjdXRpb24ipAEKBVBoYXNlEg0KCVVOREVGSU5FRBAAEgoKBlFVRVVFRBABEgsKB1JVTk5JTkcQAhINCglTVUNDRUVERUQQAxILCgdGQUlMSU5HEAQSCgoGRkFJTEVEEAUSCwoHQUJPUlRFRBAGEgsKB1NLSVBQRUQQBxINCglUSU1FRF9PVVQQCBITCg9EWU5BTUlDX1JVTk5JTkcQCRINCglSRUNPVkVSRUQQCiKsAQoNVGFza0V4ZWN1dGlvbiKaAQoFUGhhc2USDQoJVU5ERUZJTkVEEAASCgoGUVVFVUVEEAESCwoHUlVOTklORxACEg0KCVNVQ0NFRURFRBADEgsKB0FCT1JURUQQBBIKCgZGQUlMRUQQBRIQCgxJTklUSUFMSVpJTkcQBhIZChVXQUlUSU5HX0ZPUl9SRVNPVVJDRVMQBxIUChBSRVRSWUFCTEVfRkFJTEVEEAgi6QEKDkV4ZWN1dGlvbkVycm9yEgwKBGNvZGUYASABKAkSDwoHbWVzc2FnZRgCIAEoCRIRCgllcnJvcl91cmkYAyABKAkSNgoEa2luZBgEIAEoDjIoLmZseXRlaWRsMi5jb3JlLkV4ZWN1dGlvbkVycm9yLkVycm9yS2luZBItCgl0aW1lc3RhbXAYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg4KBndvcmtlchgGIAEoCSIuCglFcnJvcktpbmQSCwoHVU5LTk9XThAAEggKBFVTRVIQARIKCgZTWVNURU0QAiL4AgoHVGFza0xvZxILCgN1cmkYASABKAkSDAoEbmFtZRgCIAEoCRI9Cg5tZXNzYWdlX2Zvcm1hdBgDIAEoDjIlLmZseXRlaWRsMi5jb3JlLlRhc2tMb2cuTWVzc2FnZUZvcm1hdBImCgN0dGwYBCABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb24SGAoQU2hvd1doaWxlUGVuZGluZxgFIAEoCBIYChBIaWRlT25jZUZpbmlzaGVkGAYgASgIEjMKCWxpbmtfdHlwZRgHIAEoDjIgLmZseXRlaWRsMi5jb3JlLlRhc2tMb2cuTGlua1R5cGUSDQoFcmVhZHkYCCABKAgSEAoIaWNvbl91cmkYCSABKAkiLwoNTWVzc2FnZUZvcm1hdBILCgdVTktOT1dOEAASBwoDQ1NWEAESCAoESlNPThACIjAKCExpbmtUeXBlEgwKCEVYVEVSTkFMEAASDQoJREFTSEJPQVJEEAESBwoDSURFEAIiUwoKTG9nQ29udGV4dBIrCgRwb2RzGAEgAygLMh0uZmx5dGVpZGwyLmNvcmUuUG9kTG9nQ29udGV4dBIYChBwcmltYXJ5X3BvZF9uYW1lGAIgASgJIsUBCg1Qb2RMb2dDb250ZXh0EhEKCW5hbWVzcGFjZRgBIAEoCRIQCghwb2RfbmFtZRgCIAEoCRI0Cgpjb250YWluZXJzGAMgAygLMiAuZmx5dGVpZGwyLmNvcmUuQ29udGFpbmVyQ29udGV4dBIeChZwcmltYXJ5X2NvbnRhaW5lcl9uYW1lGAQgASgJEjkKD2luaXRfY29udGFpbmVycxgFIAMoCzIgLmZseXRlaWRsMi5jb3JlLkNvbnRhaW5lckNvbnRleHQi8QEKEENvbnRhaW5lckNvbnRleHQSFgoOY29udGFpbmVyX25hbWUYASABKAkSQAoHcHJvY2VzcxgCIAEoCzIvLmZseXRlaWRsMi5jb3JlLkNvbnRhaW5lckNvbnRleHQuUHJvY2Vzc0NvbnRleHQaggEKDlByb2Nlc3NDb250ZXh0EjgKFGNvbnRhaW5lcl9zdGFydF90aW1lGAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI2ChJjb250YWluZXJfZW5kX3RpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkoKFFF1YWxpdHlPZlNlcnZpY2VTcGVjEjIKD3F1ZXVlaW5nX2J1ZGdldBgBIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbiLEAQoQUXVhbGl0eU9mU2VydmljZRI1CgR0aWVyGAEgASgOMiUuZmx5dGVpZGwyLmNvcmUuUXVhbGl0eU9mU2VydmljZS5UaWVySAASNAoEc3BlYxgCIAEoCzIkLmZseXRlaWRsMi5jb3JlLlF1YWxpdHlPZlNlcnZpY2VTcGVjSAAiNAoEVGllchINCglVTkRFRklORUQQABIICgRISUdIEAESCgoGTUVESVVNEAISBwoDTE9XEANCDQoLZGVzaWduYXRpb25CswEKEmNvbS5mbHl0ZWlkbDIuY29yZUIORXhlY3V0aW9uUHJvdG9IAlABWjJnaXRodWIuY29tL2ZseXRlb3JnL2ZseXRlL3YyL2dlbi9nby9mbHl0ZWlkbDIvY29yZaICA0ZDWKoCDkZseXRlaWRsMi5Db3JlygIORmx5dGVpZGwyXENvcmXiAhpGbHl0ZWlkbDJcQ29yZVxHUEJNZXRhZGF0YeoCD0ZseXRlaWRsMjo6Q29yZWIGcHJvdG8z", [file_google_protobuf_duration, file_google_protobuf_timestamp]);
+  fileDesc("Ch5mbHl0ZWlkbDIvY29yZS9leGVjdXRpb24ucHJvdG8SDmZseXRlaWRsMi5jb3JlIqcBChFXb3JrZmxvd0V4ZWN1dGlvbiKRAQoFUGhhc2USDQoJVU5ERUZJTkVEEAASCgoGUVVFVUVEEAESCwoHUlVOTklORxACEg4KClNVQ0NFRURJTkcQAxINCglTVUNDRUVERUQQBBILCgdGQUlMSU5HEAUSCgoGRkFJTEVEEAYSCwoHQUJPUlRFRBAHEg0KCVRJTUVEX09VVBAIEgwKCEFCT1JUSU5HEAkitgEKDU5vZGVFeGVjdXRpb24ipAEKBVBoYXNlEg0KCVVOREVGSU5FRBAAEgoKBlFVRVVFRBABEgsKB1JVTk5JTkcQAhINCglTVUNDRUVERUQQAxILCgdGQUlMSU5HEAQSCgoGRkFJTEVEEAUSCwoHQUJPUlRFRBAGEgsKB1NLSVBQRUQQBxINCglUSU1FRF9PVVQQCBITCg9EWU5BTUlDX1JVTk5JTkcQCRINCglSRUNPVkVSRUQQCiKsAQoNVGFza0V4ZWN1dGlvbiKaAQoFUGhhc2USDQoJVU5ERUZJTkVEEAASCgoGUVVFVUVEEAESCwoHUlVOTklORxACEg0KCVNVQ0NFRURFRBADEgsKB0FCT1JURUQQBBIKCgZGQUlMRUQQBRIQCgxJTklUSUFMSVpJTkcQBhIZChVXQUlUSU5HX0ZPUl9SRVNPVVJDRVMQBxIUChBSRVRSWUFCTEVfRkFJTEVEEAgi0wMKDkV4ZWN1dGlvbkVycm9yEgwKBGNvZGUYASABKAkSDwoHbWVzc2FnZRgCIAEoCRIRCgllcnJvcl91cmkYAyABKAkSNgoEa2luZBgEIAEoDjIoLmZseXRlaWRsMi5jb3JlLkV4ZWN1dGlvbkVycm9yLkVycm9yS2luZBItCgl0aW1lc3RhbXAYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg4KBndvcmtlchgGIAEoCRI7Cg5yZWNvdmVyYWJpbGl0eRgHIAEoDjIjLmZseXRlaWRsMi5jb3JlLkNvbnRhaW5lckVycm9yLktpbmQSKwoJZ3B1X2ZhdWx0GAggASgLMhguZmx5dGVpZGwyLmNvcmUuR3B1RmF1bHQSOQoIY2F0ZWdvcnkYCSABKA4yJy5mbHl0ZWlkbDIuY29yZS5FeGVjdXRpb25FcnJvci5DYXRlZ29yeSIuCglFcnJvcktpbmQSCwoHVU5LTk9XThAAEggKBFVTRVIQARIKCgZTWVNURU0QAiJDCghDYXRlZ29yeRIYChRDQVRFR09SWV9VTlNQRUNJRklFRBAAEh0KGUNBVEVHT1JZX0NPTVBVVEVfUkVTT1VSQ0UQASKeAwoIR3B1RmF1bHQSKwoEa2luZBgBIAEoDjIdLmZseXRlaWRsMi5jb3JlLkdwdUZhdWx0LktpbmQSDAoEY29kZRgCIAEoDRIMCgRuYW1lGAMgASgJEjMKCHNldmVyaXR5GAQgASgOMiEuZmx5dGVpZGwyLmNvcmUuR3B1RmF1bHQuU2V2ZXJpdHkSEAoIZ3B1X3V1aWQYBSABKAkSFgoJZ3B1X2luZGV4GAYgASgNSACIAQESEgoKcGNpX2J1c19pZBgHIAEoCRIMCgRub2RlGAggASgJEgsKA3BpZBgJIAEoDRIPCgdwcm9jZXNzGAogASgJIjkKBEtpbmQSFAoQS0lORF9VTlNQRUNJRklFRBAAEgwKCEtJTkRfWElEEAESDQoJS0lORF9TWElEEAIiYQoIU2V2ZXJpdHkSGAoUU0VWRVJJVFlfVU5TUEVDSUZJRUQQABIRCg1TRVZFUklUWV9VU0VSEAESEQoNU0VWRVJJVFlfV0FSThACEhUKEVNFVkVSSVRZX0NSSVRJQ0FMEANCDAoKX2dwdV9pbmRleCLKAQoOQ29udGFpbmVyRXJyb3ISDAoEY29kZRgBIAEoCRIPCgdtZXNzYWdlGAIgASgJEjEKBGtpbmQYAyABKA4yIy5mbHl0ZWlkbDIuY29yZS5Db250YWluZXJFcnJvci5LaW5kEjgKBm9yaWdpbhgEIAEoDjIoLmZseXRlaWRsMi5jb3JlLkV4ZWN1dGlvbkVycm9yLkVycm9yS2luZCIsCgRLaW5kEhMKD05PTl9SRUNPVkVSQUJMRRAAEg8KC1JFQ09WRVJBQkxFEAEiPgoNRXJyb3JEb2N1bWVudBItCgVlcnJvchgBIAEoCzIeLmZseXRlaWRsMi5jb3JlLkNvbnRhaW5lckVycm9yIvgCCgdUYXNrTG9nEgsKA3VyaRgBIAEoCRIMCgRuYW1lGAIgASgJEj0KDm1lc3NhZ2VfZm9ybWF0GAMgASgOMiUuZmx5dGVpZGwyLmNvcmUuVGFza0xvZy5NZXNzYWdlRm9ybWF0EiYKA3R0bBgEIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbhIYChBTaG93V2hpbGVQZW5kaW5nGAUgASgIEhgKEEhpZGVPbmNlRmluaXNoZWQYBiABKAgSMwoJbGlua190eXBlGAcgASgOMiAuZmx5dGVpZGwyLmNvcmUuVGFza0xvZy5MaW5rVHlwZRINCgVyZWFkeRgIIAEoCBIQCghpY29uX3VyaRgJIAEoCSIvCg1NZXNzYWdlRm9ybWF0EgsKB1VOS05PV04QABIHCgNDU1YQARIICgRKU09OEAIiMAoITGlua1R5cGUSDAoIRVhURVJOQUwQABINCglEQVNIQk9BUkQQARIHCgNJREUQAiLDAQoKTG9nQ29udGV4dBIrCgRwb2RzGAEgAygLMh0uZmx5dGVpZGwyLmNvcmUuUG9kTG9nQ29udGV4dBIYChBwcmltYXJ5X3BvZF9uYW1lGAIgASgJEjYKCWNvbm5lY3RvchgDIAEoCzIjLmZseXRlaWRsMi5jb3JlLkNvbm5lY3RvckxvZ0NvbnRleHQSGwoPcG9kX25hbWVfcHJlZml4GAQgASgJQgIYARIZChFwb2RfbmFtZV9wcmVmaXhlcxgFIAMoCSInChNDb25uZWN0b3JMb2dDb250ZXh0EhAKCGVuZHBvaW50GAEgASgJIsUBCg1Qb2RMb2dDb250ZXh0EhEKCW5hbWVzcGFjZRgBIAEoCRIQCghwb2RfbmFtZRgCIAEoCRI0Cgpjb250YWluZXJzGAMgAygLMiAuZmx5dGVpZGwyLmNvcmUuQ29udGFpbmVyQ29udGV4dBIeChZwcmltYXJ5X2NvbnRhaW5lcl9uYW1lGAQgASgJEjkKD2luaXRfY29udGFpbmVycxgFIAMoCzIgLmZseXRlaWRsMi5jb3JlLkNvbnRhaW5lckNvbnRleHQi8QEKEENvbnRhaW5lckNvbnRleHQSFgoOY29udGFpbmVyX25hbWUYASABKAkSQAoHcHJvY2VzcxgCIAEoCzIvLmZseXRlaWRsMi5jb3JlLkNvbnRhaW5lckNvbnRleHQuUHJvY2Vzc0NvbnRleHQaggEKDlByb2Nlc3NDb250ZXh0EjgKFGNvbnRhaW5lcl9zdGFydF90aW1lGAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI2ChJjb250YWluZXJfZW5kX3RpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkoKFFF1YWxpdHlPZlNlcnZpY2VTcGVjEjIKD3F1ZXVlaW5nX2J1ZGdldBgBIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbiLEAQoQUXVhbGl0eU9mU2VydmljZRI1CgR0aWVyGAEgASgOMiUuZmx5dGVpZGwyLmNvcmUuUXVhbGl0eU9mU2VydmljZS5UaWVySAASNAoEc3BlYxgCIAEoCzIkLmZseXRlaWRsMi5jb3JlLlF1YWxpdHlPZlNlcnZpY2VTcGVjSAAiNAoEVGllchINCglVTkRFRklORUQQABIICgRISUdIEAESCgoGTUVESVVNEAISBwoDTE9XEANCDQoLZGVzaWduYXRpb25CswEKEmNvbS5mbHl0ZWlkbDIuY29yZUIORXhlY3V0aW9uUHJvdG9IAlABWjJnaXRodWIuY29tL2ZseXRlb3JnL2ZseXRlL3YyL2dlbi9nby9mbHl0ZWlkbDIvY29yZaICA0ZDWKoCDkZseXRlaWRsMi5Db3JlygIORmx5dGVpZGwyXENvcmXiAhpGbHl0ZWlkbDJcQ29yZVxHUEJNZXRhZGF0YeoCD0ZseXRlaWRsMjo6Q29yZWIGcHJvdG8z", [file_google_protobuf_duration, file_google_protobuf_timestamp]);
 
 /**
  * Indicates various phases of Workflow Execution
@@ -293,6 +293,36 @@ export type ExecutionError = Message<"flyteidl2.core.ExecutionError"> & {
    * @generated from field: string worker = 6;
    */
   worker: string;
+
+  /**
+   * Whether this failure consumed a user retry. Mirrors the value the
+   * container reported via ContainerError.kind. Default is NON_RECOVERABLE
+   * (proto3 zero), matching the ContainerError.Kind default — producers
+   * (lease worker, leasor) must always set this explicitly when surfacing
+   * a recoverable failure. The SDK error-marshaling path is the source of
+   * truth: ordinary exceptions -> RECOVERABLE; flyte.errors.NonRecoverableError
+   * -> NON_RECOVERABLE.
+   *
+   * @generated from field: flyteidl2.core.ContainerError.Kind recoverability = 7;
+   */
+  recoverability: ContainerError_Kind;
+
+  /**
+   * Set when the failure was classified as caused by or coincident with a GPU
+   * fault. It carries the fault as data so that consumers do not have to parse
+   * message.
+   *
+   * @generated from field: flyteidl2.core.GpuFault gpu_fault = 8;
+   */
+  gpuFault?: GpuFault;
+
+  /**
+   * Set by the data plane when it classifies the failure. A resource failure
+   * has kind USER: it is retried under the task's user retries.
+   *
+   * @generated from field: flyteidl2.core.ExecutionError.Category category = 9;
+   */
+  category: ExecutionError_Category;
 };
 
 /**
@@ -329,6 +359,271 @@ export enum ExecutionError_ErrorKind {
  */
 export const ExecutionError_ErrorKindSchema: GenEnum<ExecutionError_ErrorKind> = /*@__PURE__*/
   enumDesc(file_flyteidl2_core_execution, 3, 0);
+
+/**
+ * What the failure was about, independent of who it is attributed to (kind).
+ *
+ * @generated from enum flyteidl2.core.ExecutionError.Category
+ */
+export enum ExecutionError_Category {
+  /**
+   * @generated from enum value: CATEGORY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The workload did not fit its resources: it was OOM killed, exceeded its
+   * ephemeral storage limit, or was evicted from a node that ran low on a
+   * resource it was using more of than it requested.
+   *
+   * @generated from enum value: CATEGORY_COMPUTE_RESOURCE = 1;
+   */
+  COMPUTE_RESOURCE = 1,
+}
+
+/**
+ * Describes the enum flyteidl2.core.ExecutionError.Category.
+ */
+export const ExecutionError_CategorySchema: GenEnum<ExecutionError_Category> = /*@__PURE__*/
+  enumDesc(file_flyteidl2_core_execution, 3, 1);
+
+/**
+ * GpuFault is a GPU fault reported by the NVIDIA driver in the node kernel log
+ * and attributed to an action attempt by the data plane. Field semantics follow
+ * the driver's Xid line: which device faulted, which fault, and, when the driver
+ * could blame a process, which process.
+ *
+ * @generated from message flyteidl2.core.GpuFault
+ */
+export type GpuFault = Message<"flyteidl2.core.GpuFault"> & {
+  /**
+   * @generated from field: flyteidl2.core.GpuFault.Kind kind = 1;
+   */
+  kind: GpuFault_Kind;
+
+  /**
+   * The Xid or SXid number as printed by the driver, for example 79.
+   *
+   * @generated from field: uint32 code = 2;
+   */
+  code: number;
+
+  /**
+   * Short human-readable name of the fault, for example "GPU has fallen off the
+   * bus". Empty when the data plane does not know the code.
+   *
+   * @generated from field: string name = 3;
+   */
+  name: string;
+
+  /**
+   * @generated from field: flyteidl2.core.GpuFault.Severity severity = 4;
+   */
+  severity: GpuFault_Severity;
+
+  /**
+   * Identity of the faulting device. gpu_uuid is the NVML UUID ("GPU-..."),
+   * gpu_index is the host device index (the same index DCGM and nvidia-smi use,
+   * not an ordinal within the pod), pci_bus_id is the sysfs bus id such as
+   * "0000:3b:00.0". For an SXid only pci_bus_id is set. gpu_index is optional
+   * because 0 is a valid index.
+   *
+   * @generated from field: string gpu_uuid = 5;
+   */
+  gpuUuid: string;
+
+  /**
+   * @generated from field: optional uint32 gpu_index = 6;
+   */
+  gpuIndex?: number;
+
+  /**
+   * @generated from field: string pci_bus_id = 7;
+   */
+  pciBusId: string;
+
+  /**
+   * The Kubernetes node the device is attached to.
+   *
+   * @generated from field: string node = 8;
+   */
+  node: string;
+
+  /**
+   * The host process the driver blamed for the fault, when it named one. Only
+   * workload-caused faults carry a process; hardware faults usually do not.
+   *
+   * @generated from field: uint32 pid = 9;
+   */
+  pid: number;
+
+  /**
+   * @generated from field: string process = 10;
+   */
+  process: string;
+};
+
+/**
+ * Describes the message flyteidl2.core.GpuFault.
+ * Use `create(GpuFaultSchema)` to create a new message.
+ */
+export const GpuFaultSchema: GenMessage<GpuFault> = /*@__PURE__*/
+  messageDesc(file_flyteidl2_core_execution, 4);
+
+/**
+ * @generated from enum flyteidl2.core.GpuFault.Kind
+ */
+export enum GpuFault_Kind {
+  /**
+   * @generated from enum value: KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * An Xid: a fault on a GPU.
+   *
+   * @generated from enum value: KIND_XID = 1;
+   */
+  XID = 1,
+
+  /**
+   * An SXid: a fault on an NVSwitch, which affects every GPU attached to it.
+   *
+   * @generated from enum value: KIND_SXID = 2;
+   */
+  SXID = 2,
+}
+
+/**
+ * Describes the enum flyteidl2.core.GpuFault.Kind.
+ */
+export const GpuFault_KindSchema: GenEnum<GpuFault_Kind> = /*@__PURE__*/
+  enumDesc(file_flyteidl2_core_execution, 4, 0);
+
+/**
+ * Severity classifies the fault for the reader. USER faults are caused by the
+ * workload (for example an out-of-bounds memory access, Xid 31) and need no
+ * node action; CRITICAL faults are hardware faults (for example Xid 79, GPU
+ * fallen off the bus) after which the device or node is not trustworthy; WARN
+ * covers everything in between and any code the data plane does not know.
+ *
+ * @generated from enum flyteidl2.core.GpuFault.Severity
+ */
+export enum GpuFault_Severity {
+  /**
+   * @generated from enum value: SEVERITY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: SEVERITY_USER = 1;
+   */
+  USER = 1,
+
+  /**
+   * @generated from enum value: SEVERITY_WARN = 2;
+   */
+  WARN = 2,
+
+  /**
+   * @generated from enum value: SEVERITY_CRITICAL = 3;
+   */
+  CRITICAL = 3,
+}
+
+/**
+ * Describes the enum flyteidl2.core.GpuFault.Severity.
+ */
+export const GpuFault_SeveritySchema: GenEnum<GpuFault_Severity> = /*@__PURE__*/
+  enumDesc(file_flyteidl2_core_execution, 4, 1);
+
+/**
+ * Error message to propagate detailed errors from container executions to the
+ * execution engine.
+ *
+ * @generated from message flyteidl2.core.ContainerError
+ */
+export type ContainerError = Message<"flyteidl2.core.ContainerError"> & {
+  /**
+   * A simplified code for errors, so that we can provide a glossary of all possible errors.
+   *
+   * @generated from field: string code = 1;
+   */
+  code: string;
+
+  /**
+   * A detailed error message.
+   *
+   * @generated from field: string message = 2;
+   */
+  message: string;
+
+  /**
+   * An abstract error kind for this error. Defaults to Non_Recoverable if not specified.
+   *
+   * @generated from field: flyteidl2.core.ContainerError.Kind kind = 3;
+   */
+  kind: ContainerError_Kind;
+
+  /**
+   * Defines the origin of the error (system, user, unknown).
+   *
+   * @generated from field: flyteidl2.core.ExecutionError.ErrorKind origin = 4;
+   */
+  origin: ExecutionError_ErrorKind;
+};
+
+/**
+ * Describes the message flyteidl2.core.ContainerError.
+ * Use `create(ContainerErrorSchema)` to create a new message.
+ */
+export const ContainerErrorSchema: GenMessage<ContainerError> = /*@__PURE__*/
+  messageDesc(file_flyteidl2_core_execution, 5);
+
+/**
+ * Defines a generic error type that dictates the behavior of the retry strategy.
+ *
+ * @generated from enum flyteidl2.core.ContainerError.Kind
+ */
+export enum ContainerError_Kind {
+  /**
+   * @generated from enum value: NON_RECOVERABLE = 0;
+   */
+  NON_RECOVERABLE = 0,
+
+  /**
+   * @generated from enum value: RECOVERABLE = 1;
+   */
+  RECOVERABLE = 1,
+}
+
+/**
+ * Describes the enum flyteidl2.core.ContainerError.Kind.
+ */
+export const ContainerError_KindSchema: GenEnum<ContainerError_Kind> = /*@__PURE__*/
+  enumDesc(file_flyteidl2_core_execution, 5, 0);
+
+/**
+ * Defines the errors.pb file format the container can produce to communicate
+ * failure reasons to the execution engine.
+ *
+ * @generated from message flyteidl2.core.ErrorDocument
+ */
+export type ErrorDocument = Message<"flyteidl2.core.ErrorDocument"> & {
+  /**
+   * The error raised during execution.
+   *
+   * @generated from field: flyteidl2.core.ContainerError error = 1;
+   */
+  error?: ContainerError;
+};
+
+/**
+ * Describes the message flyteidl2.core.ErrorDocument.
+ * Use `create(ErrorDocumentSchema)` to create a new message.
+ */
+export const ErrorDocumentSchema: GenMessage<ErrorDocument> = /*@__PURE__*/
+  messageDesc(file_flyteidl2_core_execution, 6);
 
 /**
  * Log information for the task that is specific to a log sink
@@ -388,7 +683,7 @@ export type TaskLog = Message<"flyteidl2.core.TaskLog"> & {
  * Use `create(TaskLogSchema)` to create a new message.
  */
 export const TaskLogSchema: GenMessage<TaskLog> = /*@__PURE__*/
-  messageDesc(file_flyteidl2_core_execution, 4);
+  messageDesc(file_flyteidl2_core_execution, 7);
 
 /**
  * @generated from enum flyteidl2.core.TaskLog.MessageFormat
@@ -414,7 +709,7 @@ export enum TaskLog_MessageFormat {
  * Describes the enum flyteidl2.core.TaskLog.MessageFormat.
  */
 export const TaskLog_MessageFormatSchema: GenEnum<TaskLog_MessageFormat> = /*@__PURE__*/
-  enumDesc(file_flyteidl2_core_execution, 4, 0);
+  enumDesc(file_flyteidl2_core_execution, 7, 0);
 
 /**
  * @generated from enum flyteidl2.core.TaskLog.LinkType
@@ -446,7 +741,7 @@ export enum TaskLog_LinkType {
  * Describes the enum flyteidl2.core.TaskLog.LinkType.
  */
 export const TaskLog_LinkTypeSchema: GenEnum<TaskLog_LinkType> = /*@__PURE__*/
-  enumDesc(file_flyteidl2_core_execution, 4, 1);
+  enumDesc(file_flyteidl2_core_execution, 7, 1);
 
 /**
  * Contains metadata required to identify logs produces by a set of pods
@@ -463,6 +758,27 @@ export type LogContext = Message<"flyteidl2.core.LogContext"> & {
    * @generated from field: string primary_pod_name = 2;
    */
   primaryPodName: string;
+
+  /**
+   * @generated from field: flyteidl2.core.ConnectorLogContext connector = 3;
+   */
+  connector?: ConnectorLogContext;
+
+  /**
+   * Deprecated: use pod_name_prefixes. Still populated with the task's own pod-name prefix for
+   * readers that predate pod_name_prefixes.
+   *
+   * @generated from field: string pod_name_prefix = 4 [deprecated = true];
+   * @deprecated
+   */
+  podNamePrefix: string;
+
+  /**
+   * Pod-name prefixes used by log sources to narrow stream/pod searches.
+   *
+   * @generated from field: repeated string pod_name_prefixes = 5;
+   */
+  podNamePrefixes: string[];
 };
 
 /**
@@ -470,7 +786,29 @@ export type LogContext = Message<"flyteidl2.core.LogContext"> & {
  * Use `create(LogContextSchema)` to create a new message.
  */
 export const LogContextSchema: GenMessage<LogContext> = /*@__PURE__*/
-  messageDesc(file_flyteidl2_core_execution, 5);
+  messageDesc(file_flyteidl2_core_execution, 8);
+
+/**
+ * ConnectorLogContext describes how to reach a connector that owns an action's logs.
+ *
+ * @generated from message flyteidl2.core.ConnectorLogContext
+ */
+export type ConnectorLogContext = Message<"flyteidl2.core.ConnectorLogContext"> & {
+  /**
+   * gRPC endpoint of the connector deployment (e.g.
+   * "batch-job-connector.flytesnacks-development.svc.cluster.local:80").
+   *
+   * @generated from field: string endpoint = 1;
+   */
+  endpoint: string;
+};
+
+/**
+ * Describes the message flyteidl2.core.ConnectorLogContext.
+ * Use `create(ConnectorLogContextSchema)` to create a new message.
+ */
+export const ConnectorLogContextSchema: GenMessage<ConnectorLogContext> = /*@__PURE__*/
+  messageDesc(file_flyteidl2_core_execution, 9);
 
 /**
  * Contains metadata required to identify logs produces by a single pod
@@ -509,7 +847,7 @@ export type PodLogContext = Message<"flyteidl2.core.PodLogContext"> & {
  * Use `create(PodLogContextSchema)` to create a new message.
  */
 export const PodLogContextSchema: GenMessage<PodLogContext> = /*@__PURE__*/
-  messageDesc(file_flyteidl2_core_execution, 6);
+  messageDesc(file_flyteidl2_core_execution, 10);
 
 /**
  * Contains metadata required to identify logs produces by a single container
@@ -533,7 +871,7 @@ export type ContainerContext = Message<"flyteidl2.core.ContainerContext"> & {
  * Use `create(ContainerContextSchema)` to create a new message.
  */
 export const ContainerContextSchema: GenMessage<ContainerContext> = /*@__PURE__*/
-  messageDesc(file_flyteidl2_core_execution, 7);
+  messageDesc(file_flyteidl2_core_execution, 11);
 
 /**
  * Contains metadata required to identify logs produces by a single light-weight process that was run inside a container
@@ -557,7 +895,7 @@ export type ContainerContext_ProcessContext = Message<"flyteidl2.core.ContainerC
  * Use `create(ContainerContext_ProcessContextSchema)` to create a new message.
  */
 export const ContainerContext_ProcessContextSchema: GenMessage<ContainerContext_ProcessContext> = /*@__PURE__*/
-  messageDesc(file_flyteidl2_core_execution, 7, 0);
+  messageDesc(file_flyteidl2_core_execution, 11, 0);
 
 /**
  * Represents customized execution run-time attributes.
@@ -578,7 +916,7 @@ export type QualityOfServiceSpec = Message<"flyteidl2.core.QualityOfServiceSpec"
  * Use `create(QualityOfServiceSpecSchema)` to create a new message.
  */
 export const QualityOfServiceSpecSchema: GenMessage<QualityOfServiceSpec> = /*@__PURE__*/
-  messageDesc(file_flyteidl2_core_execution, 8);
+  messageDesc(file_flyteidl2_core_execution, 12);
 
 /**
  * Indicates the priority of an execution.
@@ -609,7 +947,7 @@ export type QualityOfService = Message<"flyteidl2.core.QualityOfService"> & {
  * Use `create(QualityOfServiceSchema)` to create a new message.
  */
 export const QualityOfServiceSchema: GenMessage<QualityOfService> = /*@__PURE__*/
-  messageDesc(file_flyteidl2_core_execution, 9);
+  messageDesc(file_flyteidl2_core_execution, 13);
 
 /**
  * @generated from enum flyteidl2.core.QualityOfService.Tier
@@ -642,5 +980,5 @@ export enum QualityOfService_Tier {
  * Describes the enum flyteidl2.core.QualityOfService.Tier.
  */
 export const QualityOfService_TierSchema: GenEnum<QualityOfService_Tier> = /*@__PURE__*/
-  enumDesc(file_flyteidl2_core_execution, 9, 0);
+  enumDesc(file_flyteidl2_core_execution, 13, 0);
 

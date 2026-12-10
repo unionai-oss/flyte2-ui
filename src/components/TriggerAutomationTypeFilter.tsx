@@ -4,14 +4,12 @@
 
 import { PopoverMenu, type MenuItem } from '@/components/Popovers'
 import { TriggerAutomationSpecType } from '@/gen/flyteidl2/task/common_pb'
-import { useTriggerAutomationTypeFilter } from '@/hooks/filters/useTriggerAutomationTypeFilter'
+import {
+  useTriggerAutomationTypeFilter,
+  type AutomationType,
+} from '@/hooks/filters/useTriggerAutomationTypeFilter'
 import { useMemo } from 'react'
 import { CalendarIcon } from './icons/CalendarIcon'
-
-type AutomationType = Exclude<
-  keyof typeof TriggerAutomationSpecType,
-  'TYPE_UNSPECIFIED'
->
 
 type FilterConfig = {
   label: string

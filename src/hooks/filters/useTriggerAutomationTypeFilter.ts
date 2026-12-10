@@ -5,7 +5,7 @@
 import { useQueryState } from 'nuqs'
 import { useCallback, useMemo } from 'react'
 
-type AutomationType = 'TYPE_SCHEDULE' | 'TYPE_NONE'
+export type AutomationType = 'TYPE_SCHEDULE' | 'TYPE_NONE'
 
 interface TriggerAutomationTypeFilter {
   selectedTypes: AutomationType[]

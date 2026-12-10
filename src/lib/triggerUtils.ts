@@ -4,6 +4,7 @@
 
 import {
   FixedRateUnit,
+  Schedule,
   TriggerAutomationSpec,
   TriggerAutomationSpecType,
 } from '@/gen/flyteidl2/task/common_pb'
@@ -44,15 +45,27 @@ const getTimezoneAbbr = (timezone: string, date: Date = new Date()): string => {
 export const getTriggerScheduleString = (
   trigger?: TriggerAutomationSpec['automation'],
 ) => {
-  if (!trigger?.case) {
-    return '-'
+  switch (trigger?.case) {
+    case undefined:
+      return '-'
+    case 'schedule':
+      return getScheduleString(trigger.value)
+    case 'artifact':
+      // An artifact trigger runs when an artifact is created. It has no schedule.
+      return '-'
+    default: {
+      const _exhaustive: never = trigger
+      return '-'
+    }
   }
+}
 
-  switch (trigger.value?.expression.case) {
+const getScheduleString = (schedule: Schedule) => {
+  switch (schedule.expression.case) {
     case 'cron': {
-      const cronExpr = trigger.value?.expression.value?.expression ?? '-'
+      const cronExpr = schedule.expression.value?.expression ?? '-'
       if (cronExpr === '-') return cronExpr
-      const tz = trigger.value?.expression.value?.timezone || 'UTC'
+      const tz = schedule.expression.value?.timezone || 'UTC'
 
       try {
         // Validate cron expression (will throw if invalid)
@@ -79,7 +92,7 @@ export const getTriggerScheduleString = (
       }
     }
     case 'rate': {
-      const rate = trigger.value?.expression.value
+      const rate = schedule.expression.value
       if (!rate) return '-'
 
       const unit = rate.unit
@@ -98,13 +111,35 @@ export const getNextExecutionTime = (
   lastTriggeredAt?: Timestamp,
   lastUpdatedAt?: Timestamp,
 ): string | null => {
-  if (!trigger?.case) return null
+  switch (trigger?.case) {
+    case undefined:
+      return null
+    case 'schedule':
+      return getScheduleNextExecutionTime(
+        trigger.value,
+        lastTriggeredAt,
+        lastUpdatedAt,
+      )
+    case 'artifact':
+      // An artifact trigger runs when an artifact is created. It has no next execution time.
+      return null
+    default: {
+      const _exhaustive: never = trigger
+      return null
+    }
+  }
+}
 
-  switch (trigger.value?.expression.case) {
+const getScheduleNextExecutionTime = (
+  schedule: Schedule,
+  lastTriggeredAt?: Timestamp,
+  lastUpdatedAt?: Timestamp,
+): string | null => {
+  switch (schedule.expression.case) {
     case 'cron': {
-      const cronExpr = trigger.value?.expression.value.expression
+      const cronExpr = schedule.expression.value.expression
       if (!cronExpr) return null
-      const tz = trigger.value?.expression.value?.timezone || 'UTC'
+      const tz = schedule.expression.value?.timezone || 'UTC'
 
       try {
         const interval = CronExpressionParser.parse(cronExpr, {
@@ -119,7 +154,7 @@ export const getNextExecutionTime = (
       }
     }
     case 'rate': {
-      const rate = trigger.value?.expression.value
+      const rate = schedule.expression.value
       if (!rate) return null
 
       const unit = rate.unit

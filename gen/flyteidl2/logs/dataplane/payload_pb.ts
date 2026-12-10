@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file flyteidl2/logs/dataplane/payload.proto.
  */
 export const file_flyteidl2_logs_dataplane_payload: GenFile = /*@__PURE__*/
-  fileDesc("CiZmbHl0ZWlkbDIvbG9ncy9kYXRhcGxhbmUvcGF5bG9hZC5wcm90bxIYZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lIlMKC1BvZFJlc291cmNlEhoKCW5hbWVzcGFjZRgBIAEoCUIHukgEcgIQARIVCgRuYW1lGAIgASgJQge6SARyAhABEhEKCWNvbnRhaW5lchgDIAEoCSKgBAoOTG9nZ2luZ0NvbnRleHQSHQoMY2x1c3Rlcl9uYW1lGAMgASgJQge6SARyAhABEiUKFGt1YmVybmV0ZXNfbmFtZXNwYWNlGAQgASgJQge6SARyAhABEiQKE2t1YmVybmV0ZXNfcG9kX25hbWUYBSABKAlCB7pIBHICEAESKgoZa3ViZXJuZXRlc19jb250YWluZXJfbmFtZRgGIAEoCUIHukgEcgIQARJAChxleGVjdXRpb25fYXR0ZW1wdF9zdGFydF90aW1lGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI+ChpleGVjdXRpb25fYXR0ZW1wdF9lbmRfdGltZRgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASYAoVa3ViZXJuZXRlc19wb2RfbGFiZWxzGAkgAygLMkEuZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lLkxvZ2dpbmdDb250ZXh0Lkt1YmVybmV0ZXNQb2RMYWJlbHNFbnRyeRIvCgVvcmRlchgKIAEoDjIgLmZseXRlaWRsMi5jb21tb24uU29ydC5EaXJlY3Rpb24SGQoRbnVtYmVyX29mX2JhdGNoZXMYCyABKAQaOgoYS3ViZXJuZXRlc1BvZExhYmVsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFKBAgBEAJKBAgCEAMipAEKE0NvbnRhaW5lcklkZW50aWZpZXISHQoMY2x1c3Rlcl9uYW1lGAEgASgJQge6SARyAhABEiUKFGt1YmVybmV0ZXNfbmFtZXNwYWNlGAIgASgJQge6SARyAhABEiQKE2t1YmVybmV0ZXNfcG9kX25hbWUYAyABKAlCB7pIBHICEAESIQoZa3ViZXJuZXRlc19jb250YWluZXJfbmFtZRgEIAEoCSLaAQoRQ29udGFpbmVyU2VsZWN0b3ISHQoMY2x1c3Rlcl9uYW1lGAEgASgJQge6SARyAhABEiUKFGt1YmVybmV0ZXNfbmFtZXNwYWNlGAIgASgJQge6SARyAhABEiIKGmt1YmVybmV0ZXNfcG9kX25hbWVfcHJlZml4GAMgASgJEiEKGWt1YmVybmV0ZXNfY29udGFpbmVyX25hbWUYBCABKAkSJQoda3ViZXJuZXRlc19wb2RfbGFiZWxfc2VsZWN0b3IYBSABKAkSEQoJbm9kZV9uYW1lGAYgASgJIkEKD0xpdmVMb2dzT3B0aW9ucxIWCg5sb2dfcG9kX3N0YXR1cxgBIAEoCBIWCg5sb2dfdGltZXN0YW1wcxgCIAEoCCKKAQoHTG9nTGluZRItCgl0aW1lc3RhbXAYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB21lc3NhZ2UYAiABKAkSPwoKb3JpZ2luYXRvchgDIAEoDjIrLmZseXRlaWRsMi5sb2dzLmRhdGFwbGFuZS5Mb2dMaW5lT3JpZ2luYXRvciK9AQoITG9nTGluZXMSEQoFbGluZXMYASADKAlCAhgBEhcKD2NvbnRhaW5lcl9pbmRleBgCIAEoDRJICgljb250YWluZXIYAyABKAsyLS5mbHl0ZWlkbDIubG9ncy5kYXRhcGxhbmUuQ29udGFpbmVySWRlbnRpZmllckIGukgDyAEBEjsKEHN0cnVjdHVyZWRfbGluZXMYBCADKAsyIS5mbHl0ZWlkbDIubG9ncy5kYXRhcGxhbmUuTG9nTGluZSJWChFMb2dDb250YWluZXJzTGlzdBJBCgpjb250YWluZXJzGAEgAygLMi0uZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lLkNvbnRhaW5lcklkZW50aWZpZXIiQQoNTG9nTGluZXNCYXRjaBIwCgRsb2dzGAEgAygLMiIuZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lLkxvZ0xpbmVzKjYKEUxvZ0xpbmVPcmlnaW5hdG9yEgsKB1VOS05PV04QABIICgRVU0VSEAESCgoGU1lTVEVNEAIqRgoKTG9nc1NvdXJjZRIVChFMSVZFX09SX1BFUlNJU1RFRBAAEg0KCUxJVkVfT05MWRABEhIKDlBFUlNJU1RFRF9PTkxZEAJC7gEKHGNvbS5mbHl0ZWlkbDIubG9ncy5kYXRhcGxhbmVCDFBheWxvYWRQcm90b0gCUAFaPGdpdGh1Yi5jb20vZmx5dGVvcmcvZmx5dGUvdjIvZ2VuL2dvL2ZseXRlaWRsMi9sb2dzL2RhdGFwbGFuZaICA0ZMRKoCGEZseXRlaWRsMi5Mb2dzLkRhdGFwbGFuZcoCGEZseXRlaWRsMlxMb2dzXERhdGFwbGFuZeICJEZseXRlaWRsMlxMb2dzXERhdGFwbGFuZVxHUEJNZXRhZGF0YeoCGkZseXRlaWRsMjo6TG9nczo6RGF0YXBsYW5lYgZwcm90bzM", [file_buf_validate_validate, file_flyteidl2_common_list, file_google_protobuf_timestamp]);
+  fileDesc("CiZmbHl0ZWlkbDIvbG9ncy9kYXRhcGxhbmUvcGF5bG9hZC5wcm90bxIYZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lIlMKC1BvZFJlc291cmNlEhoKCW5hbWVzcGFjZRgBIAEoCUIHukgEcgIQARIVCgRuYW1lGAIgASgJQge6SARyAhABEhEKCWNvbnRhaW5lchgDIAEoCSLYBAoOTG9nZ2luZ0NvbnRleHQSHQoMY2x1c3Rlcl9uYW1lGAMgASgJQge6SARyAhABEiUKFGt1YmVybmV0ZXNfbmFtZXNwYWNlGAQgASgJQge6SARyAhABEiQKE2t1YmVybmV0ZXNfcG9kX25hbWUYBSABKAlCB7pIBHICEAESKgoZa3ViZXJuZXRlc19jb250YWluZXJfbmFtZRgGIAEoCUIHukgEcgIQARJAChxleGVjdXRpb25fYXR0ZW1wdF9zdGFydF90aW1lGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI+ChpleGVjdXRpb25fYXR0ZW1wdF9lbmRfdGltZRgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASYAoVa3ViZXJuZXRlc19wb2RfbGFiZWxzGAkgAygLMkEuZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lLkxvZ2dpbmdDb250ZXh0Lkt1YmVybmV0ZXNQb2RMYWJlbHNFbnRyeRIvCgVvcmRlchgKIAEoDjIgLmZseXRlaWRsMi5jb21tb24uU29ydC5EaXJlY3Rpb24SGQoRbnVtYmVyX29mX2JhdGNoZXMYCyABKAQSGwoPcG9kX25hbWVfcHJlZml4GAwgASgJQgIYARIZChFwb2RfbmFtZV9wcmVmaXhlcxgNIAMoCRo6ChhLdWJlcm5ldGVzUG9kTGFiZWxzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUoECAEQAkoECAIQAyKkAQoTQ29udGFpbmVySWRlbnRpZmllchIdCgxjbHVzdGVyX25hbWUYASABKAlCB7pIBHICEAESJQoUa3ViZXJuZXRlc19uYW1lc3BhY2UYAiABKAlCB7pIBHICEAESJAoTa3ViZXJuZXRlc19wb2RfbmFtZRgDIAEoCUIHukgEcgIQARIhChlrdWJlcm5ldGVzX2NvbnRhaW5lcl9uYW1lGAQgASgJItoBChFDb250YWluZXJTZWxlY3RvchIdCgxjbHVzdGVyX25hbWUYASABKAlCB7pIBHICEAESJQoUa3ViZXJuZXRlc19uYW1lc3BhY2UYAiABKAlCB7pIBHICEAESIgoaa3ViZXJuZXRlc19wb2RfbmFtZV9wcmVmaXgYAyABKAkSIQoZa3ViZXJuZXRlc19jb250YWluZXJfbmFtZRgEIAEoCRIlCh1rdWJlcm5ldGVzX3BvZF9sYWJlbF9zZWxlY3RvchgFIAEoCRIRCglub2RlX25hbWUYBiABKAkiQQoPTGl2ZUxvZ3NPcHRpb25zEhYKDmxvZ19wb2Rfc3RhdHVzGAEgASgIEhYKDmxvZ190aW1lc3RhbXBzGAIgASgIIqIBCgdMb2dMaW5lEi0KCXRpbWVzdGFtcBgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHbWVzc2FnZRgCIAEoCRI/CgpvcmlnaW5hdG9yGAMgASgOMisuZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lLkxvZ0xpbmVPcmlnaW5hdG9yEhYKDnNob3J0X3BvZF9uYW1lGAQgASgJIvYBCghMb2dMaW5lcxIRCgVsaW5lcxgBIAMoCUICGAESFwoPY29udGFpbmVyX2luZGV4GAIgASgNEkgKCWNvbnRhaW5lchgDIAEoCzItLmZseXRlaWRsMi5sb2dzLmRhdGFwbGFuZS5Db250YWluZXJJZGVudGlmaWVyQga6SAPIAQESOwoQc3RydWN0dXJlZF9saW5lcxgEIAMoCzIhLmZseXRlaWRsMi5sb2dzLmRhdGFwbGFuZS5Mb2dMaW5lEjcKBnNvdXJjZRgFIAEoDjInLmZseXRlaWRsMi5sb2dzLmRhdGFwbGFuZS5Mb2dMaW5lU291cmNlIlYKEUxvZ0NvbnRhaW5lcnNMaXN0EkEKCmNvbnRhaW5lcnMYASADKAsyLS5mbHl0ZWlkbDIubG9ncy5kYXRhcGxhbmUuQ29udGFpbmVySWRlbnRpZmllciJBCg1Mb2dMaW5lc0JhdGNoEjAKBGxvZ3MYASADKAsyIi5mbHl0ZWlkbDIubG9ncy5kYXRhcGxhbmUuTG9nTGluZXMqNgoRTG9nTGluZU9yaWdpbmF0b3ISCwoHVU5LTk9XThAAEggKBFVTRVIQARIKCgZTWVNURU0QAippCg1Mb2dMaW5lU291cmNlEh8KG0xPR19MSU5FX1NPVVJDRV9VTlNQRUNJRklFRBAAEhgKFExPR19MSU5FX1NPVVJDRV9MSVZFEAESHQoZTE9HX0xJTkVfU09VUkNFX1BFUlNJU1RFRBACKkYKCkxvZ3NTb3VyY2USFQoRTElWRV9PUl9QRVJTSVNURUQQABINCglMSVZFX09OTFkQARISCg5QRVJTSVNURURfT05MWRACQu4BChxjb20uZmx5dGVpZGwyLmxvZ3MuZGF0YXBsYW5lQgxQYXlsb2FkUHJvdG9IAlABWjxnaXRodWIuY29tL2ZseXRlb3JnL2ZseXRlL3YyL2dlbi9nby9mbHl0ZWlkbDIvbG9ncy9kYXRhcGxhbmWiAgNGTESqAhhGbHl0ZWlkbDIuTG9ncy5EYXRhcGxhbmXKAhhGbHl0ZWlkbDJcTG9nc1xEYXRhcGxhbmXiAiRGbHl0ZWlkbDJcTG9nc1xEYXRhcGxhbmVcR1BCTWV0YWRhdGHqAhpGbHl0ZWlkbDI6OkxvZ3M6OkRhdGFwbGFuZWIGcHJvdG8z", [file_buf_validate_validate, file_flyteidl2_common_list, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message flyteidl2.logs.dataplane.PodResource
@@ -102,6 +102,22 @@ export type LoggingContext = Message<"flyteidl2.logs.dataplane.LoggingContext"> 
    * @generated from field: uint64 number_of_batches = 11;
    */
   numberOfBatches: bigint;
+
+  /**
+   * +optional. Deprecated: use pod_name_prefixes. Still populated with the task's own pod-name
+   * prefix for readers that predate pod_name_prefixes.
+   *
+   * @generated from field: string pod_name_prefix = 12 [deprecated = true];
+   * @deprecated
+   */
+  podNamePrefix: string;
+
+  /**
+   * +optional, pod-name prefixes used by log sources to narrow stream/pod searches.
+   *
+   * @generated from field: repeated string pod_name_prefixes = 13;
+   */
+  podNamePrefixes: string[];
 };
 
 /**
@@ -261,6 +277,15 @@ export type LogLine = Message<"flyteidl2.logs.dataplane.LogLine"> & {
    * @generated from field: flyteidl2.logs.dataplane.LogLineOriginator originator = 3;
    */
   originator: LogLineOriginator;
+
+  /**
+   * Last few characters of the pod name this line came from. Enough to tell replicas apart
+   * per line without repeating the full generated name. Empty when the source cannot
+   * attribute the line to a pod.
+   *
+   * @generated from field: string short_pod_name = 4;
+   */
+  shortPodName: string;
 };
 
 /**
@@ -307,6 +332,13 @@ export type LogLines = Message<"flyteidl2.logs.dataplane.LogLines"> & {
    * @generated from field: repeated flyteidl2.logs.dataplane.LogLine structured_lines = 4;
    */
   structuredLines: LogLine[];
+
+  /**
+   * Which backend these lines were read from. Every line in a batch has the same source.
+   *
+   * @generated from field: flyteidl2.logs.dataplane.LogLineSource source = 5;
+   */
+  source: LogLineSource;
 };
 
 /**
@@ -383,6 +415,38 @@ export const LogLineOriginatorSchema: GenEnum<LogLineOriginator> = /*@__PURE__*/
   enumDesc(file_flyteidl2_logs_dataplane_payload, 0);
 
 /**
+ * By default we use live log, and it will fall back to persisted if live logs not available
+ *
+ * @generated from enum flyteidl2.logs.dataplane.LogLineSource
+ */
+export enum LogLineSource {
+  /**
+   * @generated from enum value: LOG_LINE_SOURCE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Read from the Kubernetes API for a pod that is currently running.
+   *
+   * @generated from enum value: LOG_LINE_SOURCE_LIVE = 1;
+   */
+  LIVE = 1,
+
+  /**
+   * Read from the persisted log backend.
+   *
+   * @generated from enum value: LOG_LINE_SOURCE_PERSISTED = 2;
+   */
+  PERSISTED = 2,
+}
+
+/**
+ * Describes the enum flyteidl2.logs.dataplane.LogLineSource.
+ */
+export const LogLineSourceSchema: GenEnum<LogLineSource> = /*@__PURE__*/
+  enumDesc(file_flyteidl2_logs_dataplane_payload, 1);
+
+/**
  * @generated from enum flyteidl2.logs.dataplane.LogsSource
  */
 export enum LogsSource {
@@ -412,5 +476,5 @@ export enum LogsSource {
  * Describes the enum flyteidl2.logs.dataplane.LogsSource.
  */
 export const LogsSourceSchema: GenEnum<LogsSource> = /*@__PURE__*/
-  enumDesc(file_flyteidl2_logs_dataplane_payload, 1);
+  enumDesc(file_flyteidl2_logs_dataplane_payload, 2);
 
