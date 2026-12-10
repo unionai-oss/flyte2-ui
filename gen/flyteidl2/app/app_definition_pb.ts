@@ -7,14 +7,18 @@ import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv1";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb.ts";
 import type { EnrichedIdentity } from "../common/identity_pb.ts";
 import { file_flyteidl2_common_identity } from "../common/identity_pb.ts";
+import type { K8sMetadata as K8sMetadata$1 } from "../common/kubernetes_pb.ts";
+import { file_flyteidl2_common_kubernetes } from "../common/kubernetes_pb.ts";
 import type { RuntimeMetadata } from "../common/runtime_version_pb.ts";
 import { file_flyteidl2_common_runtime_version } from "../common/runtime_version_pb.ts";
-import type { ArtifactID, ArtifactQuery } from "../core/artifact_id_pb.ts";
+import type { ArtifactID, ArtifactVersionId } from "../core/artifact_id_pb.ts";
 import { file_flyteidl2_core_artifact_id } from "../core/artifact_id_pb.ts";
 import type { Identity, Secret } from "../core/security_pb.ts";
 import { file_flyteidl2_core_security } from "../core/security_pb.ts";
 import type { Container, ExtendedResources, K8sPod } from "../core/tasks_pb.ts";
 import { file_flyteidl2_core_tasks } from "../core/tasks_pb.ts";
+import type { SourceCode } from "../task/task_definition_pb.ts";
+import { file_flyteidl2_task_task_definition } from "../task/task_definition_pb.ts";
 import type { Duration, Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_duration, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
@@ -23,7 +27,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file flyteidl2/app/app_definition.proto.
  */
 export const file_flyteidl2_app_app_definition: GenFile = /*@__PURE__*/
-  fileDesc("CiJmbHl0ZWlkbDIvYXBwL2FwcF9kZWZpbml0aW9uLnByb3RvEg1mbHl0ZWlkbDIuYXBwIpYBCgpJZGVudGlmaWVyEgsKA29yZxgBIAEoCRIYCgdwcm9qZWN0GAIgASgJQge6SARyAhABEhcKBmRvbWFpbhgDIAEoCUIHukgEcgIQARJICgRuYW1lGAQgASgJQjq6SDdyNRABGB4yL15bQS1aYS16MC05XSg/OltBLVphLXowLTktXXswLDYxfVtBLVphLXowLTldKT8kIrABCgRNZXRhEi0KAmlkGAEgASgLMhkuZmx5dGVpZGwyLmFwcC5JZGVudGlmaWVyQga6SAPIAQESGQoIcmV2aXNpb24YAiABKARCB7pIBDICKAASLwoGbGFiZWxzGAMgAygLMh8uZmx5dGVpZGwyLmFwcC5NZXRhLkxhYmVsc0VudHJ5Gi0KC0xhYmVsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEidQoKQXBwV3JhcHBlchIMCgRob3N0GAEgASgJEiEKA2FwcBgCIAEoCzISLmZseXRlaWRsMi5hcHAuQXBwSAASKwoGYXBwX2lkGAMgASgLMhkuZmx5dGVpZGwyLmFwcC5JZGVudGlmaWVySABCCQoHcGF5bG9hZCKGAQoDQXBwEi0KCG1ldGFkYXRhGAEgASgLMhMuZmx5dGVpZGwyLmFwcC5NZXRhQga6SAPIAQESKQoEc3BlYxgCIAEoCzITLmZseXRlaWRsMi5hcHAuU3BlY0IGukgDyAEBEiUKBnN0YXR1cxgDIAEoCzIVLmZseXRlaWRsMi5hcHAuU3RhdHVzIucBCglDb25kaXRpb24SOAoUbGFzdF90cmFuc2l0aW9uX3RpbWUYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEkEKEWRlcGxveW1lbnRfc3RhdHVzGAIgASgOMiYuZmx5dGVpZGwyLmFwcC5TdGF0dXMuRGVwbG95bWVudFN0YXR1cxIPCgdtZXNzYWdlGAMgASgJEhkKCHJldmlzaW9uGAQgASgEQge6SAQyAigAEjEKBWFjdG9yGAUgASgLMiIuZmx5dGVpZGwyLmNvbW1vbi5FbnJpY2hlZElkZW50aXR5IqcGCgZTdGF0dXMSGAoQYXNzaWduZWRfY2x1c3RlchgBIAEoCRIhChBjdXJyZW50X3JlcGxpY2FzGAIgASgNQge6SAQqAigAEicKB2luZ3Jlc3MYAyABKAsyFi5mbHl0ZWlkbDIuYXBwLkluZ3Jlc3MSLgoKY3JlYXRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMwoPbGFzdF91cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIsCgpjb25kaXRpb25zGAYgAygLMhguZmx5dGVpZGwyLmFwcC5Db25kaXRpb24SNAoQbGVhc2VfZXhwaXJhdGlvbhgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMAoMazhzX21ldGFkYXRhGAggASgLMhouZmx5dGVpZGwyLmFwcC5LOHNNZXRhZGF0YRI+ChNtYXRlcmlhbGl6ZWRfaW5wdXRzGAkgASgLMiEuZmx5dGVpZGwyLmFwcC5NYXRlcmlhbGl6ZWRJbnB1dHMi+wIKEERlcGxveW1lbnRTdGF0dXMSIQodREVQTE9ZTUVOVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIgChxERVBMT1lNRU5UX1NUQVRVU19VTkFTU0lHTkVEEAESHgoaREVQTE9ZTUVOVF9TVEFUVVNfQVNTSUdORUQQAhIdChlERVBMT1lNRU5UX1NUQVRVU19QRU5ESU5HEAMSHQoZREVQTE9ZTUVOVF9TVEFUVVNfU1RPUFBFRBAEEiEKGURFUExPWU1FTlRfU1RBVFVTX1NUQVJURUQQBRoCCAESHAoYREVQTE9ZTUVOVF9TVEFUVVNfRkFJTEVEEAYSHAoYREVQTE9ZTUVOVF9TVEFUVVNfQUNUSVZFEAcSIAocREVQTE9ZTUVOVF9TVEFUVVNfU0NBTElOR19VUBAIEiIKHkRFUExPWU1FTlRfU1RBVFVTX1NDQUxJTkdfRE9XThAJEh8KG0RFUExPWU1FTlRfU1RBVFVTX0RFUExPWUlORxAKIiAKC0s4c01ldGFkYXRhEhEKCW5hbWVzcGFjZRgBIAEoCSJoCgdJbmdyZXNzEh8KCnB1YmxpY191cmwYASABKAlCC7pICNgBAXIDiAEBEh4KCWNuYW1lX3VybBgCIAEoCUILukgI2AEBcgOIAQESHAoHdnBjX3VybBgDIAEoCUILukgI2AEBcgOIAQEi6wYKBFNwZWMSLgoJY29udGFpbmVyGAEgASgLMhkuZmx5dGVpZGwyLmNvcmUuQ29udGFpbmVySAASJQoDcG9kGAIgASgLMhYuZmx5dGVpZGwyLmNvcmUuSzhzUG9kSAASNQoLYXV0b3NjYWxpbmcYAyABKAsyIC5mbHl0ZWlkbDIuYXBwLkF1dG9zY2FsaW5nQ29uZmlnEi0KB2luZ3Jlc3MYBCABKAsyHC5mbHl0ZWlkbDIuYXBwLkluZ3Jlc3NDb25maWcSNwoNZGVzaXJlZF9zdGF0ZRgFIAEoDjIgLmZseXRlaWRsMi5hcHAuU3BlYy5EZXNpcmVkU3RhdGUSFAoMY2x1c3Rlcl9wb29sGAYgASgJEisKBmltYWdlcxgHIAEoCzIbLmZseXRlaWRsMi5hcHAuSW1hZ2VTcGVjU2V0EjgKEHNlY3VyaXR5X2NvbnRleHQYCCABKAsyHi5mbHl0ZWlkbDIuYXBwLlNlY3VyaXR5Q29udGV4dBI9ChJleHRlbmRlZF9yZXNvdXJjZXMYCSABKAsyIS5mbHl0ZWlkbDIuY29yZS5FeHRlbmRlZFJlc291cmNlcxI7ChBydW50aW1lX21ldGFkYXRhGAogASgLMiEuZmx5dGVpZGwyLmNvbW1vbi5SdW50aW1lTWV0YWRhdGESJwoHcHJvZmlsZRgLIAEoCzIWLmZseXRlaWRsMi5hcHAuUHJvZmlsZRIzCgdjcmVhdG9yGAwgASgLMiIuZmx5dGVpZGwyLmNvbW1vbi5FbnJpY2hlZElkZW50aXR5EigKBmlucHV0cxgNIAEoCzIYLmZseXRlaWRsMi5hcHAuSW5wdXRMaXN0EiIKBWxpbmtzGA4gAygLMhMuZmx5dGVpZGwyLmFwcC5MaW5rEi4KCHRpbWVvdXRzGA8gASgLMhwuZmx5dGVpZGwyLmFwcC5UaW1lb3V0Q29uZmlnIoEBCgxEZXNpcmVkU3RhdGUSHQoZREVTSVJFRF9TVEFURV9VTlNQRUNJRklFRBAAEhkKFURFU0lSRURfU1RBVEVfU1RPUFBFRBABEh0KFURFU0lSRURfU1RBVEVfU1RBUlRFRBACGgIIARIYChRERVNJUkVEX1NUQVRFX0FDVElWRRADQhQKC2FwcF9wYXlsb2FkEgW6SAIIASJBCgRMaW5rEhUKBHBhdGgYASABKAlCB7pIBHICEAESDQoFdGl0bGUYAiABKAkSEwoLaXNfcmVsYXRpdmUYAyABKAgi6AEKBUlucHV0EhUKBG5hbWUYASABKAlCB7pIBHICEAESHwoMc3RyaW5nX3ZhbHVlGAIgASgJQge6SARyAhABSAASNwoOYXJ0aWZhY3RfcXVlcnkYAyABKAsyHS5mbHl0ZWlkbDIuY29yZS5BcnRpZmFjdFF1ZXJ5SAASMQoLYXJ0aWZhY3RfaWQYBCABKAsyGi5mbHl0ZWlkbDIuY29yZS5BcnRpZmFjdElESAASKwoGYXBwX2lkGAUgASgLMhkuZmx5dGVpZGwyLmFwcC5JZGVudGlmaWVySABCDgoFdmFsdWUSBbpIAggBImAKEk1hdGVyaWFsaXplZElucHV0cxIvCgVpdGVtcxgBIAMoCzIgLmZseXRlaWRsMi5hcHAuTWF0ZXJpYWxpemVkSW5wdXQSGQoIcmV2aXNpb24YAiABKARCB7pIBDICKAAibQoRTWF0ZXJpYWxpemVkSW5wdXQSFQoEbmFtZRgBIAEoCUIHukgEcgIQARIxCgthcnRpZmFjdF9pZBgCIAEoCzIaLmZseXRlaWRsMi5jb3JlLkFydGlmYWN0SURIAEIOCgV2YWx1ZRIFukgCCAEiMAoJSW5wdXRMaXN0EiMKBWl0ZW1zGAEgAygLMhQuZmx5dGVpZGwyLmFwcC5JbnB1dCJbCgdQcm9maWxlEgwKBHR5cGUYASABKAkSDAoEbmFtZRgCIAEoCRIiChFzaG9ydF9kZXNjcmlwdGlvbhgDIAEoCUIHukgEcgIYZBIQCghpY29uX3VybBgEIAEoCSKJAQoPU2VjdXJpdHlDb250ZXh0EigKBnJ1bl9hcxgBIAEoCzIYLmZseXRlaWRsMi5jb3JlLklkZW50aXR5EicKB3NlY3JldHMYAiADKAsyFi5mbHl0ZWlkbDIuY29yZS5TZWNyZXQSFwoPYWxsb3dfYW5vbnltb3VzGAUgASgISgQIAxAESgQIBBAFIi8KCUltYWdlU3BlYxILCgN0YWcYASABKAkSFQoNYnVpbGRfam9iX3VybBgCIAEoCSI4CgxJbWFnZVNwZWNTZXQSKAoGaW1hZ2VzGAEgAygLMhguZmx5dGVpZGwyLmFwcC5JbWFnZVNwZWMiQgoNSW5ncmVzc0NvbmZpZxIPCgdwcml2YXRlGAEgASgIEhEKCXN1YmRvbWFpbhgCIAEoCRINCgVjbmFtZRgDIAEoCSKpAQoRQXV0b3NjYWxpbmdDb25maWcSKQoIcmVwbGljYXMYASABKAsyFy5mbHl0ZWlkbDIuYXBwLlJlcGxpY2FzEjMKEHNjYWxlZG93bl9wZXJpb2QYAiABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb24SNAoOc2NhbGluZ19tZXRyaWMYAyABKAsyHC5mbHl0ZWlkbDIuYXBwLlNjYWxpbmdNZXRyaWMihwEKDVNjYWxpbmdNZXRyaWMSMgoMcmVxdWVzdF9yYXRlGAEgASgLMhouZmx5dGVpZGwyLmFwcC5SZXF1ZXN0UmF0ZUgAEjEKC2NvbmN1cnJlbmN5GAIgASgLMhouZmx5dGVpZGwyLmFwcC5Db25jdXJyZW5jeUgAQg8KBm1ldHJpYxIFukgCCAEiLAoLQ29uY3VycmVuY3kSHQoMdGFyZ2V0X3ZhbHVlGAEgASgNQge6SAQqAiAAIiwKC1JlcXVlc3RSYXRlEh0KDHRhcmdldF92YWx1ZRgBIAEoDUIHukgEKgIoACI2CghSZXBsaWNhcxIUCgNtaW4YASABKA1CB7pIBCoCKAASFAoDbWF4GAIgASgNQge6SAQqAigAIlIKDVRpbWVvdXRDb25maWcSQQoPcmVxdWVzdF90aW1lb3V0GAEgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uQg26SAqqAQciAwiQHDIAQrEBChFjb20uZmx5dGVpZGwyLmFwcEISQXBwRGVmaW5pdGlvblByb3RvSAJQAVoxZ2l0aHViLmNvbS9mbHl0ZW9yZy9mbHl0ZS92Mi9nZW4vZ28vZmx5dGVpZGwyL2FwcKICA0ZBWKoCDUZseXRlaWRsMi5BcHDKAg1GbHl0ZWlkbDJcQXBw4gIZRmx5dGVpZGwyXEFwcFxHUEJNZXRhZGF0YeoCDkZseXRlaWRsMjo6QXBwYgZwcm90bzM", [file_buf_validate_validate, file_flyteidl2_common_identity, file_flyteidl2_common_runtime_version, file_flyteidl2_core_artifact_id, file_flyteidl2_core_security, file_flyteidl2_core_tasks, file_google_protobuf_duration, file_google_protobuf_timestamp]);
+  fileDesc("CiJmbHl0ZWlkbDIvYXBwL2FwcF9kZWZpbml0aW9uLnByb3RvEg1mbHl0ZWlkbDIuYXBwIpYBCgpJZGVudGlmaWVyEgsKA29yZxgBIAEoCRIYCgdwcm9qZWN0GAIgASgJQge6SARyAhABEhcKBmRvbWFpbhgDIAEoCUIHukgEcgIQARJICgRuYW1lGAQgASgJQjq6SDdyNRABGB4yL15bQS1aYS16MC05XSg/OltBLVphLXowLTktXXswLDYxfVtBLVphLXowLTldKT8kIvoBCgRNZXRhEi0KAmlkGAEgASgLMhkuZmx5dGVpZGwyLmFwcC5JZGVudGlmaWVyQga6SAPIAQESGQoIcmV2aXNpb24YAiABKARCB7pIBDICKAASLwoGbGFiZWxzGAMgAygLMh8uZmx5dGVpZGwyLmFwcC5NZXRhLkxhYmVsc0VudHJ5EhcKD2NvZGVfYnVuZGxlX3VyaRgEIAEoCRIvCgtzb3VyY2VfY29kZRgFIAEoCzIaLmZseXRlaWRsMi50YXNrLlNvdXJjZUNvZGUaLQoLTGFiZWxzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJ1CgpBcHBXcmFwcGVyEgwKBGhvc3QYASABKAkSIQoDYXBwGAIgASgLMhIuZmx5dGVpZGwyLmFwcC5BcHBIABIrCgZhcHBfaWQYAyABKAsyGS5mbHl0ZWlkbDIuYXBwLklkZW50aWZpZXJIAEIJCgdwYXlsb2FkIoYBCgNBcHASLQoIbWV0YWRhdGEYASABKAsyEy5mbHl0ZWlkbDIuYXBwLk1ldGFCBrpIA8gBARIpCgRzcGVjGAIgASgLMhMuZmx5dGVpZGwyLmFwcC5TcGVjQga6SAPIAQESJQoGc3RhdHVzGAMgASgLMhUuZmx5dGVpZGwyLmFwcC5TdGF0dXMisAIKCUNvbmRpdGlvbhI4ChRsYXN0X3RyYW5zaXRpb25fdGltZRgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQQoRZGVwbG95bWVudF9zdGF0dXMYAiABKA4yJi5mbHl0ZWlkbDIuYXBwLlN0YXR1cy5EZXBsb3ltZW50U3RhdHVzEg8KB21lc3NhZ2UYAyABKAkSGQoIcmV2aXNpb24YBCABKARCB7pIBDICKAASMQoFYWN0b3IYBSABKAsyIi5mbHl0ZWlkbDIuY29tbW9uLkVucmljaGVkSWRlbnRpdHkSMAoIc3Vic3RhdGUYBiABKA4yHi5mbHl0ZWlkbDIuYXBwLlN0YXR1cy5TdWJzdGF0ZRIVCg1kZXBsb3ltZW50X2lkGAcgASgJIooJCgZTdGF0dXMSGAoQYXNzaWduZWRfY2x1c3RlchgBIAEoCRIhChBjdXJyZW50X3JlcGxpY2FzGAIgASgNQge6SAQqAigAEicKB2luZ3Jlc3MYAyABKAsyFi5mbHl0ZWlkbDIuYXBwLkluZ3Jlc3MSLgoKY3JlYXRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMwoPbGFzdF91cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIsCgpjb25kaXRpb25zGAYgAygLMhguZmx5dGVpZGwyLmFwcC5Db25kaXRpb24SNAoQbGVhc2VfZXhwaXJhdGlvbhgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMAoMazhzX21ldGFkYXRhGAggASgLMhouZmx5dGVpZGwyLmFwcC5LOHNNZXRhZGF0YRI+ChNtYXRlcmlhbGl6ZWRfaW5wdXRzGAkgASgLMiEuZmx5dGVpZGwyLmFwcC5NYXRlcmlhbGl6ZWRJbnB1dHMSMwoPbGFzdF9zdGFydGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIdChVsYXN0X2Fzc2lnbmVkX2NsdXN0ZXIYCyABKAkigwMKEERlcGxveW1lbnRTdGF0dXMSIQodREVQTE9ZTUVOVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIgChxERVBMT1lNRU5UX1NUQVRVU19VTkFTU0lHTkVEEAESHgoaREVQTE9ZTUVOVF9TVEFUVVNfQVNTSUdORUQQAhIdChlERVBMT1lNRU5UX1NUQVRVU19QRU5ESU5HEAMSHQoZREVQTE9ZTUVOVF9TVEFUVVNfU1RPUFBFRBAEEiEKGURFUExPWU1FTlRfU1RBVFVTX1NUQVJURUQQBRoCCAESHAoYREVQTE9ZTUVOVF9TVEFUVVNfRkFJTEVEEAYSHAoYREVQTE9ZTUVOVF9TVEFUVVNfQUNUSVZFEAcSJAocREVQTE9ZTUVOVF9TVEFUVVNfU0NBTElOR19VUBAIGgIIARImCh5ERVBMT1lNRU5UX1NUQVRVU19TQ0FMSU5HX0RPV04QCRoCCAESHwobREVQTE9ZTUVOVF9TVEFUVVNfREVQTE9ZSU5HEAoihAIKCFN1YnN0YXRlEhgKFFNVQlNUQVRFX1VOU1BFQ0lGSUVEEAASEQoNUFVMTElOR19JTUFHRRABEhAKDElOSVRJQUxJWklORxACEhEKDVdFQkhPT0tfRVJST1IQAxIUChBJTUFHRV9QVUxMX0VSUk9SEAQSFgoSU0VDUkVUX01PVU5UX0VSUk9SEAUSDgoKQ1JBU0hfTE9PUBAGEg4KCk9PTV9LSUxMRUQQBxILCgdSVU5OSU5HEAgSEgoOU0NBTEVEX1RPX1pFUk8QCRIVChFTQ0FMSU5HX0ZST01fWkVSTxAKEg4KClNDQUxJTkdfVVAQCxIQCgxTQ0FMSU5HX0RPV04QDCIgCgtLOHNNZXRhZGF0YRIRCgluYW1lc3BhY2UYASABKAkiaAoHSW5ncmVzcxIfCgpwdWJsaWNfdXJsGAEgASgJQgu6SAjYAQFyA4gBARIeCgljbmFtZV91cmwYAiABKAlCC7pICNgBAXIDiAEBEhwKB3ZwY191cmwYAyABKAlCC7pICNgBAXIDiAEBIrEHCgRTcGVjEi4KCWNvbnRhaW5lchgBIAEoCzIZLmZseXRlaWRsMi5jb3JlLkNvbnRhaW5lckgAEiUKA3BvZBgCIAEoCzIWLmZseXRlaWRsMi5jb3JlLks4c1BvZEgAEjUKC2F1dG9zY2FsaW5nGAMgASgLMiAuZmx5dGVpZGwyLmFwcC5BdXRvc2NhbGluZ0NvbmZpZxItCgdpbmdyZXNzGAQgASgLMhwuZmx5dGVpZGwyLmFwcC5JbmdyZXNzQ29uZmlnEjcKDWRlc2lyZWRfc3RhdGUYBSABKA4yIC5mbHl0ZWlkbDIuYXBwLlNwZWMuRGVzaXJlZFN0YXRlEhQKDGNsdXN0ZXJfcG9vbBgGIAEoCRIPCgdjbHVzdGVyGBAgASgJEisKBmltYWdlcxgHIAEoCzIbLmZseXRlaWRsMi5hcHAuSW1hZ2VTcGVjU2V0EjgKEHNlY3VyaXR5X2NvbnRleHQYCCABKAsyHi5mbHl0ZWlkbDIuYXBwLlNlY3VyaXR5Q29udGV4dBI9ChJleHRlbmRlZF9yZXNvdXJjZXMYCSABKAsyIS5mbHl0ZWlkbDIuY29yZS5FeHRlbmRlZFJlc291cmNlcxI7ChBydW50aW1lX21ldGFkYXRhGAogASgLMiEuZmx5dGVpZGwyLmNvbW1vbi5SdW50aW1lTWV0YWRhdGESJwoHcHJvZmlsZRgLIAEoCzIWLmZseXRlaWRsMi5hcHAuUHJvZmlsZRIzCgdjcmVhdG9yGAwgASgLMiIuZmx5dGVpZGwyLmNvbW1vbi5FbnJpY2hlZElkZW50aXR5EigKBmlucHV0cxgNIAEoCzIYLmZseXRlaWRsMi5hcHAuSW5wdXRMaXN0EiIKBWxpbmtzGA4gAygLMhMuZmx5dGVpZGwyLmFwcC5MaW5rEi4KCHRpbWVvdXRzGA8gASgLMhwuZmx5dGVpZGwyLmFwcC5UaW1lb3V0Q29uZmlnEjMKDGs4c19tZXRhZGF0YRgRIAEoCzIdLmZseXRlaWRsMi5jb21tb24uSzhzTWV0YWRhdGEigQEKDERlc2lyZWRTdGF0ZRIdChlERVNJUkVEX1NUQVRFX1VOU1BFQ0lGSUVEEAASGQoVREVTSVJFRF9TVEFURV9TVE9QUEVEEAESHQoVREVTSVJFRF9TVEFURV9TVEFSVEVEEAIaAggBEhgKFERFU0lSRURfU1RBVEVfQUNUSVZFEANCFAoLYXBwX3BheWxvYWQSBbpIAggBIkEKBExpbmsSFQoEcGF0aBgBIAEoCUIHukgEcgIQARINCgV0aXRsZRgCIAEoCRITCgtpc19yZWxhdGl2ZRgDIAEoCCK2AQoFSW5wdXQSFQoEbmFtZRgBIAEoCUIHukgEcgIQARIfCgxzdHJpbmdfdmFsdWUYAiABKAlCB7pIBHICEAFIABIrCgZhcHBfaWQYBSABKAsyGS5mbHl0ZWlkbDIuYXBwLklkZW50aWZpZXJIABI4CgthcnRpZmFjdF9pZBgGIAEoCzIhLmZseXRlaWRsMi5jb3JlLkFydGlmYWN0VmVyc2lvbklkSABCDgoFdmFsdWUSBbpIAggBImAKEk1hdGVyaWFsaXplZElucHV0cxIvCgVpdGVtcxgBIAMoCzIgLmZseXRlaWRsMi5hcHAuTWF0ZXJpYWxpemVkSW5wdXQSGQoIcmV2aXNpb24YAiABKARCB7pIBDICKAAibQoRTWF0ZXJpYWxpemVkSW5wdXQSFQoEbmFtZRgBIAEoCUIHukgEcgIQARIxCgthcnRpZmFjdF9pZBgCIAEoCzIaLmZseXRlaWRsMi5jb3JlLkFydGlmYWN0SURIAEIOCgV2YWx1ZRIFukgCCAEiMAoJSW5wdXRMaXN0EiMKBWl0ZW1zGAEgAygLMhQuZmx5dGVpZGwyLmFwcC5JbnB1dCJbCgdQcm9maWxlEgwKBHR5cGUYASABKAkSDAoEbmFtZRgCIAEoCRIiChFzaG9ydF9kZXNjcmlwdGlvbhgDIAEoCUIHukgEcgIYZBIQCghpY29uX3VybBgEIAEoCSKJAQoPU2VjdXJpdHlDb250ZXh0EigKBnJ1bl9hcxgBIAEoCzIYLmZseXRlaWRsMi5jb3JlLklkZW50aXR5EicKB3NlY3JldHMYAiADKAsyFi5mbHl0ZWlkbDIuY29yZS5TZWNyZXQSFwoPYWxsb3dfYW5vbnltb3VzGAUgASgISgQIAxAESgQIBBAFIi8KCUltYWdlU3BlYxILCgN0YWcYASABKAkSFQoNYnVpbGRfam9iX3VybBgCIAEoCSI4CgxJbWFnZVNwZWNTZXQSKAoGaW1hZ2VzGAEgAygLMhguZmx5dGVpZGwyLmFwcC5JbWFnZVNwZWMiQgoNSW5ncmVzc0NvbmZpZxIPCgdwcml2YXRlGAEgASgIEhEKCXN1YmRvbWFpbhgCIAEoCRINCgVjbmFtZRgDIAEoCSKpAQoRQXV0b3NjYWxpbmdDb25maWcSKQoIcmVwbGljYXMYASABKAsyFy5mbHl0ZWlkbDIuYXBwLlJlcGxpY2FzEjMKEHNjYWxlZG93bl9wZXJpb2QYAiABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb24SNAoOc2NhbGluZ19tZXRyaWMYAyABKAsyHC5mbHl0ZWlkbDIuYXBwLlNjYWxpbmdNZXRyaWMihwEKDVNjYWxpbmdNZXRyaWMSMgoMcmVxdWVzdF9yYXRlGAEgASgLMhouZmx5dGVpZGwyLmFwcC5SZXF1ZXN0UmF0ZUgAEjEKC2NvbmN1cnJlbmN5GAIgASgLMhouZmx5dGVpZGwyLmFwcC5Db25jdXJyZW5jeUgAQg8KBm1ldHJpYxIFukgCCAEiLAoLQ29uY3VycmVuY3kSHQoMdGFyZ2V0X3ZhbHVlGAEgASgNQge6SAQqAiAAIiwKC1JlcXVlc3RSYXRlEh0KDHRhcmdldF92YWx1ZRgBIAEoDUIHukgEKgIoACI2CghSZXBsaWNhcxIUCgNtaW4YASABKA1CB7pIBCoCKAASFAoDbWF4GAIgASgNQge6SAQqAigAIlIKDVRpbWVvdXRDb25maWcSQQoPcmVxdWVzdF90aW1lb3V0GAEgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uQg26SAqqAQciAwiQHDIAQrEBChFjb20uZmx5dGVpZGwyLmFwcEISQXBwRGVmaW5pdGlvblByb3RvSAJQAVoxZ2l0aHViLmNvbS9mbHl0ZW9yZy9mbHl0ZS92Mi9nZW4vZ28vZmx5dGVpZGwyL2FwcKICA0ZBWKoCDUZseXRlaWRsMi5BcHDKAg1GbHl0ZWlkbDJcQXBw4gIZRmx5dGVpZGwyXEFwcFxHUEJNZXRhZGF0YeoCDkZseXRlaWRsMjo6QXBwYgZwcm90bzM", [file_buf_validate_validate, file_flyteidl2_common_identity, file_flyteidl2_common_kubernetes, file_flyteidl2_common_runtime_version, file_flyteidl2_core_artifact_id, file_flyteidl2_core_security, file_flyteidl2_core_tasks, file_flyteidl2_task_task_definition, file_google_protobuf_duration, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message flyteidl2.app.Identifier
@@ -89,6 +93,20 @@ export type Meta = Message<"flyteidl2.app.Meta"> & {
    * @generated from field: map<string, string> labels = 3;
    */
   labels: { [key: string]: string };
+
+  /**
+   * Remote URI pointing to the code bundle used to build this app.
+   *
+   * @generated from field: string code_bundle_uri = 4;
+   */
+  codeBundleUri: string;
+
+  /**
+   * Link to the source code used to define this app.
+   *
+   * @generated from field: flyteidl2.task.SourceCode source_code = 5;
+   */
+  sourceCode?: SourceCode;
 };
 
 /**
@@ -197,8 +215,8 @@ export type Condition = Message<"flyteidl2.app.Condition"> & {
   message: string;
 
   /**
-   * Revision the Condition applies to. This can be used by consumers
-   * to introspect and visualize which revisions are up.
+   * Optimistic-concurrency counter bumped on every status write. This is NOT a
+   * deployment identity — use `deployment_id` to anchor per-deployment state.
    *
    * @generated from field: uint64 revision = 4;
    */
@@ -210,6 +228,21 @@ export type Condition = Message<"flyteidl2.app.Condition"> & {
    * @generated from field: flyteidl2.common.EnrichedIdentity actor = 5;
    */
   actor?: EnrichedIdentity;
+
+  /**
+   * Finer-grained substate qualifying deployment_status (e.g. FAILED + IMAGE_PULL_ERROR).
+   * Human-readable detail for a failure is carried in the existing `message` field.
+   *
+   * @generated from field: flyteidl2.app.Status.Substate substate = 6;
+   */
+  substate: Status_Substate;
+
+  /**
+   * Identity of the deployment this Condition applies to (the functional spec hash).
+   *
+   * @generated from field: string deployment_id = 7;
+   */
+  deploymentId: string;
 };
 
 /**
@@ -284,6 +317,23 @@ export type Status = Message<"flyteidl2.app.Status"> & {
    * @generated from field: flyteidl2.app.MaterializedInputs materialized_inputs = 9;
    */
   materializedInputs?: MaterializedInputs;
+
+  /**
+   * LastStartedAt is the time the app most recently started (first start or restart).
+   * Unset for apps that never started, and for those last started before this field existed.
+   *
+   * @generated from field: google.protobuf.Timestamp last_started_at = 10;
+   */
+  lastStartedAt?: Timestamp;
+
+  /**
+   * Cluster the app most recently ran on. Unlike assigned_cluster this is never cleared when the
+   * app is released, so a stopped app's persisted logs stay addressable. It is not an ownership
+   * claim — never route work with it, only reads that need to reach the cluster's data plane.
+   *
+   * @generated from field: string last_assigned_cluster = 11;
+   */
+  lastAssignedCluster: string;
 };
 
 /**
@@ -357,16 +407,20 @@ export enum Status_DeploymentStatus {
   ACTIVE = 7,
 
   /**
-   * Triggered in response to desired app replicas > actual app replicas
+   * Triggered in response to desired app replicas > actual app replicas.
+   * Please use DEPLOYMENT_STATUS_ACTIVE with Substate.SCALING_UP instead.
    *
-   * @generated from enum value: DEPLOYMENT_STATUS_SCALING_UP = 8;
+   * @generated from enum value: DEPLOYMENT_STATUS_SCALING_UP = 8 [deprecated = true];
+   * @deprecated
    */
   SCALING_UP = 8,
 
   /**
-   * Triggered in response to desired app replicas < actual app replicas
+   * Triggered in response to desired app replicas < actual app replicas.
+   * Please use DEPLOYMENT_STATUS_ACTIVE with Substate.SCALING_DOWN instead.
    *
-   * @generated from enum value: DEPLOYMENT_STATUS_SCALING_DOWN = 9;
+   * @generated from enum value: DEPLOYMENT_STATUS_SCALING_DOWN = 9 [deprecated = true];
+   * @deprecated
    */
   SCALING_DOWN = 9,
 
@@ -383,6 +437,122 @@ export enum Status_DeploymentStatus {
  */
 export const Status_DeploymentStatusSchema: GenEnum<Status_DeploymentStatus> = /*@__PURE__*/
   enumDesc(file_flyteidl2_app_app_definition, 5, 0);
+
+/**
+ * Finer-grained substate that qualifies a DeploymentStatus, surfaced on a Condition.
+ *
+ * @generated from enum flyteidl2.app.Status.Substate
+ */
+export enum Status_Substate {
+  /**
+   * No specific substate. On a DEPLOYMENT_STATUS_FAILED condition this is a
+   * legitimate terminal state meaning "failed for an unclassified reason";
+   * consumers must not assume every FAILED condition carries a specific substate.
+   *
+   * @generated from enum value: SUBSTATE_UNSPECIFIED = 0;
+   */
+  SUBSTATE_UNSPECIFIED = 0,
+
+  /**
+   * The container image is being pulled. Qualifies DEPLOYMENT_STATUS_DEPLOYING.
+   *
+   * @generated from enum value: PULLING_IMAGE = 1;
+   */
+  PULLING_IMAGE = 1,
+
+  /**
+   * The container is starting up. Qualifies DEPLOYMENT_STATUS_DEPLOYING.
+   *
+   * @generated from enum value: INITIALIZING = 2;
+   */
+  INITIALIZING = 2,
+
+  /**
+   * The Knative admission webhook rejected the revision. Qualifies
+   * DEPLOYMENT_STATUS_DEPLOYING while the rejection may still resolve
+   * (admission is retried), and DEPLOYMENT_STATUS_FAILED once terminal.
+   *
+   * @generated from enum value: WEBHOOK_ERROR = 3;
+   */
+  WEBHOOK_ERROR = 3,
+
+  /**
+   * The container image could not be pulled.
+   *
+   * @generated from enum value: IMAGE_PULL_ERROR = 4;
+   */
+  IMAGE_PULL_ERROR = 4,
+
+  /**
+   * A referenced secret could not be mounted.
+   *
+   * @generated from enum value: SECRET_MOUNT_ERROR = 5;
+   */
+  SECRET_MOUNT_ERROR = 5,
+
+  /**
+   * The container is repeatedly crashing on startup.
+   *
+   * @generated from enum value: CRASH_LOOP = 6;
+   */
+  CRASH_LOOP = 6,
+
+  /**
+   * The container was killed for exceeding its memory limit.
+   *
+   * @generated from enum value: OOM_KILLED = 7;
+   */
+  OOM_KILLED = 7,
+
+  /**
+   * The app is serving normally. Qualifies DEPLOYMENT_STATUS_ACTIVE.
+   * An ACTIVE+RUNNING condition newer than a FAILED condition for the same
+   * deployment means the failure resolved in place (the service became Ready
+   * without a redeploy); a bare ACTIVE with SUBSTATE_UNSPECIFIED carries no
+   * such recovery meaning.
+   *
+   * @generated from enum value: RUNNING = 8;
+   */
+  RUNNING = 8,
+
+  /**
+   * The app has zero replicas and is idle; it will scale up on the first request.
+   * Qualifies DEPLOYMENT_STATUS_ACTIVE.
+   *
+   * @generated from enum value: SCALED_TO_ZERO = 9;
+   */
+  SCALED_TO_ZERO = 9,
+
+  /**
+   * The app is cold-starting from zero replicas, typically after receiving
+   * a request. Qualifies DEPLOYMENT_STATUS_ACTIVE.
+   *
+   * @generated from enum value: SCALING_FROM_ZERO = 10;
+   */
+  SCALING_FROM_ZERO = 10,
+
+  /**
+   * Desired replicas exceed actual replicas. Qualifies DEPLOYMENT_STATUS_ACTIVE.
+   * Replaces the deprecated top-level DEPLOYMENT_STATUS_SCALING_UP.
+   *
+   * @generated from enum value: SCALING_UP = 11;
+   */
+  SCALING_UP = 11,
+
+  /**
+   * Actual replicas exceed desired replicas. Qualifies DEPLOYMENT_STATUS_ACTIVE.
+   * Replaces the deprecated top-level DEPLOYMENT_STATUS_SCALING_DOWN.
+   *
+   * @generated from enum value: SCALING_DOWN = 12;
+   */
+  SCALING_DOWN = 12,
+}
+
+/**
+ * Describes the enum flyteidl2.app.Status.Substate.
+ */
+export const Status_SubstateSchema: GenEnum<Status_Substate> = /*@__PURE__*/
+  enumDesc(file_flyteidl2_app_app_definition, 5, 1);
 
 /**
  * @generated from message flyteidl2.app.K8sMetadata
@@ -494,6 +664,17 @@ export type Spec = Message<"flyteidl2.app.Spec"> & {
   clusterPool: string;
 
   /**
+   * Pins this app to a specific cluster by name (the app is placed on that cluster
+   * rather than load-balanced across a pool). Mutually exclusive with cluster_pool:
+   * setting both is rejected. When set, the control plane leases the app only to the
+   * named cluster; when empty, placement falls back to cluster_pool (empty pool =
+   * the default pool).
+   *
+   * @generated from field: string cluster = 16;
+   */
+  cluster: string;
+
+  /**
    * Set of image specifications for the app.
    *
    * @generated from field: flyteidl2.app.ImageSpecSet images = 7;
@@ -555,6 +736,15 @@ export type Spec = Message<"flyteidl2.app.Spec"> & {
    * @generated from field: flyteidl2.app.TimeoutConfig timeouts = 15;
    */
   timeouts?: TimeoutConfig;
+
+  /**
+   * Kubernetes metadata the server sets for this app: the namespace it runs
+   * in. It is set when the app is created or turned on, and does not change
+   * while the app is running. Absent: the app uses the namespace it uses today.
+   *
+   * @generated from field: flyteidl2.common.K8sMetadata k8s_metadata = 17;
+   */
+  k8sMetadata?: K8sMetadata$1;
 };
 
 /**
@@ -666,29 +856,22 @@ export type Input = Message<"flyteidl2.app.Input"> & {
     case: "stringValue";
   } | {
     /**
-     * ArtifactQuery is that should result in a single artifact that will be used as the input to the app at runtime.
-     * The artifact will be pinned at the time of the app creation.
-     *
-     * @generated from field: flyteidl2.core.ArtifactQuery artifact_query = 3;
-     */
-    value: ArtifactQuery;
-    case: "artifactQuery";
-  } | {
-    /**
-     * ArtifactId is an identifier of an artifact that will be used as the input to the app at runtime.
-     *
-     * @generated from field: flyteidl2.core.ArtifactID artifact_id = 4;
-     */
-    value: ArtifactID;
-    case: "artifactId";
-  } | {
-    /**
      * ID of the app.
      *
      * @generated from field: flyteidl2.app.Identifier app_id = 5;
      */
     value: Identifier;
     case: "appId";
+  } | {
+    /**
+     * ArtifactId is the exact artifact version bound to this input, pinned by the
+     * client at deploy time. Recorded for lineage only; the server does not
+     * validate or resolve it.
+     *
+     * @generated from field: flyteidl2.core.ArtifactVersionId artifact_id = 6;
+     */
+    value: ArtifactVersionId;
+    case: "artifactId";
   } | { case: undefined; value?: undefined };
 };
 

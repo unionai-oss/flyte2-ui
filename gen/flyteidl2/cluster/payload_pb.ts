@@ -7,7 +7,7 @@ import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv1";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb.ts";
 import type { Identifier } from "../app/app_definition_pb.ts";
 import { file_flyteidl2_app_app_definition } from "../app/app_definition_pb.ts";
-import type { ActionAttemptIdentifier, ActionIdentifier, OrgIdentifier, ProjectIdentifier } from "../common/identifier_pb.ts";
+import type { ActionAttemptIdentifier, ActionIdentifier, ClusterIdentifier, ClusterPoolIdentifier, DomainIdentifier, OrgIdentifier, ProjectIdentifier, QueueIdentifier } from "../common/identifier_pb.ts";
 import { file_flyteidl2_common_identifier } from "../common/identifier_pb.ts";
 import type { TaskIdentifier } from "../task/task_definition_pb.ts";
 import { file_flyteidl2_task_task_definition } from "../task/task_definition_pb.ts";
@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file flyteidl2/cluster/payload.proto.
  */
 export const file_flyteidl2_cluster_payload: GenFile = /*@__PURE__*/
-  fileDesc("Ch9mbHl0ZWlkbDIvY2x1c3Rlci9wYXlsb2FkLnByb3RvEhFmbHl0ZWlkbDIuY2x1c3RlciLdBQoUU2VsZWN0Q2x1c3RlclJlcXVlc3QSMQoGb3JnX2lkGAEgASgLMh8uZmx5dGVpZGwyLmNvbW1vbi5PcmdJZGVudGlmaWVySAASOQoKcHJvamVjdF9pZBgCIAEoCzIjLmZseXRlaWRsMi5jb21tb24uUHJvamVjdElkZW50aWZpZXJIABIxCgd0YXNrX2lkGAMgASgLMh4uZmx5dGVpZGwyLnRhc2suVGFza0lkZW50aWZpZXJIABI3CglhY3Rpb25faWQYBCABKAsyIi5mbHl0ZWlkbDIuY29tbW9uLkFjdGlvbklkZW50aWZpZXJIABJGChFhY3Rpb25fYXR0ZW1wdF9pZBgFIAEoCzIpLmZseXRlaWRsMi5jb21tb24uQWN0aW9uQXR0ZW1wdElkZW50aWZpZXJIABIrCgZhcHBfaWQYBiABKAsyGS5mbHl0ZWlkbDIuYXBwLklkZW50aWZpZXJIABJOCglvcGVyYXRpb24YCCABKA4yMS5mbHl0ZWlkbDIuY2x1c3Rlci5TZWxlY3RDbHVzdGVyUmVxdWVzdC5PcGVyYXRpb25CCLpIBYIBAiAAIpICCglPcGVyYXRpb24SGQoVT1BFUkFUSU9OX1VOU1BFQ0lGSUVEEAASJAogT1BFUkFUSU9OX0NSRUFURV9VUExPQURfTE9DQVRJT04QARIbChdPUEVSQVRJT05fVVBMT0FEX0lOUFVUUxACEh0KGU9QRVJBVElPTl9HRVRfQUNUSU9OX0RBVEEQAxIhCh1PUEVSQVRJT05fUVVFUllfUkFOR0VfTUVUUklDUxAEEiIKHk9QRVJBVElPTl9DUkVBVEVfRE9XTkxPQURfTElOSxAFEhcKE09QRVJBVElPTl9UQUlMX0xPR1MQBhIoCiRPUEVSQVRJT05fR0VUX0FDVElPTl9BVFRFTVBUX01FVFJJQ1MQB0IRCghyZXNvdXJjZRIFukgCCAEiMQoVU2VsZWN0Q2x1c3RlclJlc3BvbnNlEhgKEGNsdXN0ZXJfZW5kcG9pbnQYASABKAlCwwEKFWNvbS5mbHl0ZWlkbDIuY2x1c3RlckIMUGF5bG9hZFByb3RvSAJQAVo1Z2l0aHViLmNvbS9mbHl0ZW9yZy9mbHl0ZS92Mi9nZW4vZ28vZmx5dGVpZGwyL2NsdXN0ZXKiAgNGQ1iqAhFGbHl0ZWlkbDIuQ2x1c3RlcsoCEUZseXRlaWRsMlxDbHVzdGVy4gIdRmx5dGVpZGwyXENsdXN0ZXJcR1BCTWV0YWRhdGHqAhJGbHl0ZWlkbDI6OkNsdXN0ZXJiBnByb3RvMw", [file_buf_validate_validate, file_flyteidl2_app_app_definition, file_flyteidl2_common_identifier, file_flyteidl2_task_task_definition]);
+  fileDesc("Ch9mbHl0ZWlkbDIvY2x1c3Rlci9wYXlsb2FkLnByb3RvEhFmbHl0ZWlkbDIuY2x1c3RlciKmCQoUU2VsZWN0Q2x1c3RlclJlcXVlc3QSMQoGb3JnX2lkGAEgASgLMh8uZmx5dGVpZGwyLmNvbW1vbi5PcmdJZGVudGlmaWVySAASOQoKcHJvamVjdF9pZBgCIAEoCzIjLmZseXRlaWRsMi5jb21tb24uUHJvamVjdElkZW50aWZpZXJIABIxCgd0YXNrX2lkGAMgASgLMh4uZmx5dGVpZGwyLnRhc2suVGFza0lkZW50aWZpZXJIABI3CglhY3Rpb25faWQYBCABKAsyIi5mbHl0ZWlkbDIuY29tbW9uLkFjdGlvbklkZW50aWZpZXJIABJGChFhY3Rpb25fYXR0ZW1wdF9pZBgFIAEoCzIpLmZseXRlaWRsMi5jb21tb24uQWN0aW9uQXR0ZW1wdElkZW50aWZpZXJIABIrCgZhcHBfaWQYBiABKAsyGS5mbHl0ZWlkbDIuYXBwLklkZW50aWZpZXJIABJCCg9jbHVzdGVyX3Bvb2xfaWQYByABKAsyJy5mbHl0ZWlkbDIuY29tbW9uLkNsdXN0ZXJQb29sSWRlbnRpZmllckgAEjcKCWRvbWFpbl9pZBgJIAEoCzIiLmZseXRlaWRsMi5jb21tb24uRG9tYWluSWRlbnRpZmllckgAEjkKCmNsdXN0ZXJfaWQYCiABKAsyIy5mbHl0ZWlkbDIuY29tbW9uLkNsdXN0ZXJJZGVudGlmaWVySAASNQoIcXVldWVfaWQYCyABKAsyIS5mbHl0ZWlkbDIuY29tbW9uLlF1ZXVlSWRlbnRpZmllckgAEk4KCW9wZXJhdGlvbhgIIAEoDjIxLmZseXRlaWRsMi5jbHVzdGVyLlNlbGVjdENsdXN0ZXJSZXF1ZXN0Lk9wZXJhdGlvbkIIukgFggECIAAi7AMKCU9wZXJhdGlvbhIZChVPUEVSQVRJT05fVU5TUEVDSUZJRUQQABIkCiBPUEVSQVRJT05fQ1JFQVRFX1VQTE9BRF9MT0NBVElPThABEhsKF09QRVJBVElPTl9VUExPQURfSU5QVVRTEAISHQoZT1BFUkFUSU9OX0dFVF9BQ1RJT05fREFUQRADEiEKHU9QRVJBVElPTl9RVUVSWV9SQU5HRV9NRVRSSUNTEAQSIgoeT1BFUkFUSU9OX0NSRUFURV9ET1dOTE9BRF9MSU5LEAUSFwoTT1BFUkFUSU9OX1RBSUxfTE9HUxAGEigKJE9QRVJBVElPTl9HRVRfQUNUSU9OX0FUVEVNUFRfTUVUUklDUxAHEhkKFU9QRVJBVElPTl9VU0VfU0VDUkVUUxAIEhwKGE9QRVJBVElPTl9VUExPQURfVFJJR0dFUhAJEhcKE09QRVJBVElPTl9HRVRfSU1BR0UQChIeChpPUEVSQVRJT05fVFJBQ0tFRF9SVU5fREFUQRALEiAKHE9QRVJBVElPTl9HRVRfQ0xVU1RFUl9DT05GSUcQDBIdChlPUEVSQVRJT05fU0FOREJPWF9TRVNTSU9OEA0SJQohT1BFUkFUSU9OX0dFVF9TVE9SQUdFX0NSRURFTlRJQUxTEA5CEQoIcmVzb3VyY2USBbpIAggBIkIKFVNlbGVjdENsdXN0ZXJSZXNwb25zZRIYChBjbHVzdGVyX2VuZHBvaW50GAEgASgJEg8KB2NsdXN0ZXIYAiABKAlCwwEKFWNvbS5mbHl0ZWlkbDIuY2x1c3RlckIMUGF5bG9hZFByb3RvSAJQAVo1Z2l0aHViLmNvbS9mbHl0ZW9yZy9mbHl0ZS92Mi9nZW4vZ28vZmx5dGVpZGwyL2NsdXN0ZXKiAgNGQ1iqAhFGbHl0ZWlkbDIuQ2x1c3RlcsoCEUZseXRlaWRsMlxDbHVzdGVy4gIdRmx5dGVpZGwyXENsdXN0ZXJcR1BCTWV0YWRhdGHqAhJGbHl0ZWlkbDI6OkNsdXN0ZXJiBnByb3RvMw", [file_buf_validate_validate, file_flyteidl2_app_app_definition, file_flyteidl2_common_identifier, file_flyteidl2_task_task_definition]);
 
 /**
  * @generated from message flyteidl2.cluster.SelectClusterRequest
@@ -62,6 +62,38 @@ export type SelectClusterRequest = Message<"flyteidl2.cluster.SelectClusterReque
      */
     value: Identifier;
     case: "appId";
+  } | {
+    /**
+     * @generated from field: flyteidl2.common.ClusterPoolIdentifier cluster_pool_id = 7;
+     */
+    value: ClusterPoolIdentifier;
+    case: "clusterPoolId";
+  } | {
+    /**
+     * @generated from field: flyteidl2.common.DomainIdentifier domain_id = 9;
+     */
+    value: DomainIdentifier;
+    case: "domainId";
+  } | {
+    /**
+     * Names the cluster directly. this is for callers that already know
+     * the cluster and have nothing else to resolve from.
+     *
+     * @generated from field: flyteidl2.common.ClusterIdentifier cluster_id = 10;
+     */
+    value: ClusterIdentifier;
+    case: "clusterId";
+  } | {
+    /**
+     * Names a queue. The queue resolves to its cluster pool and the request routes
+     * to a cluster in that pool, e.g. to upload a run's inputs where the queue's
+     * work runs. With OPERATION_USE_SECRETS it is handled exactly as if that pool
+     * had been passed as cluster_pool_id.
+     *
+     * @generated from field: flyteidl2.common.QueueIdentifier queue_id = 11;
+     */
+    value: QueueIdentifier;
+    case: "queueId";
   } | { case: undefined; value?: undefined };
 
   /**
@@ -120,6 +152,52 @@ export enum SelectClusterRequest_Operation {
    * @generated from enum value: OPERATION_GET_ACTION_ATTEMPT_METRICS = 7;
    */
   GET_ACTION_ATTEMPT_METRICS = 7,
+
+  /**
+   * @generated from enum value: OPERATION_USE_SECRETS = 8;
+   */
+  USE_SECRETS = 8,
+
+  /**
+   * @generated from enum value: OPERATION_UPLOAD_TRIGGER = 9;
+   */
+  UPLOAD_TRIGGER = 9,
+
+  /**
+   * @generated from enum value: OPERATION_GET_IMAGE = 10;
+   */
+  GET_IMAGE = 10,
+
+  /**
+   * Data operations (uploads/reads/download links) for tracked runs. Routes to a dataplane
+   * only when the org's clusters are all directly reachable (zero trust); otherwise the
+   * server answers with its own endpoint and serves these from control-plane storage.
+   *
+   * @generated from enum value: OPERATION_TRACKED_RUN_DATA = 11;
+   */
+  TRACKED_RUN_DATA = 11,
+
+  /**
+   * @generated from enum value: OPERATION_GET_CLUSTER_CONFIG = 12;
+   */
+  GET_CLUSTER_CONFIG = 12,
+
+  /**
+   * The cluster that serves a sandbox session's API.
+   *
+   * @generated from enum value: OPERATION_SANDBOX_SESSION = 13;
+   */
+  SANDBOX_SESSION = 13,
+
+  /**
+   * Short-lived, prefix-scoped object-store credentials for data in a
+   * project/domain. Routes like OPERATION_CREATE_UPLOAD_LOCATION: the
+   * credentials are minted by whichever side owns the store, so the answer
+   * has to come from the side the data lives on.
+   *
+   * @generated from enum value: OPERATION_GET_STORAGE_CREDENTIALS = 14;
+   */
+  GET_STORAGE_CREDENTIALS = 14,
 }
 
 /**
@@ -136,6 +214,15 @@ export type SelectClusterResponse = Message<"flyteidl2.cluster.SelectClusterResp
    * @generated from field: string cluster_endpoint = 1;
    */
   clusterEndpoint: string;
+
+  /**
+   * Name of the cluster the endpoint belongs to. Empty when the request was routed to the
+   * control plane's own endpoint. Clients that persist where an artifact was written (e.g.
+   * tracked-run reporters stamping the attempt's cluster) use this to make reads routable later.
+   *
+   * @generated from field: string cluster = 2;
+   */
+  cluster: string;
 };
 
 /**
