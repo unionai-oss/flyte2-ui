@@ -22,7 +22,7 @@ export type StoredRun = {
     name?: string
   }
   metadata?: {
-    funtionName?: string
+    functionName?: string
     environmentName?: string
   }
   status?: {
@@ -78,7 +78,7 @@ const toStoredRun = (run: Action): StoredRun => ({
     : undefined,
   metadata: run.metadata
     ? {
-        funtionName: run.metadata.funtionName,
+        functionName: run.metadata.functionName,
         environmentName: run.metadata.environmentName,
       }
     : undefined,
